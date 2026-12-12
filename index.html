@@ -297,6 +297,8 @@
   .vc-pax{margin-top:12px;border-top:1px solid #E2E2D8;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .vc-code{font-size:20px;font-weight:700;letter-spacing:.5px;overflow-wrap:anywhere}
   .vc-stub img{width:150px;height:150px;background:#fff;padding:6px;border-radius:10px;image-rendering:pixelated}
+  .vc-paid{width:150px;height:150px;border:4px solid #14140F;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.15;padding:14px;transform:rotate(-10deg);margin:6px 0}
+  .vc-paid span{font-size:40px;line-height:1;margin-bottom:4px}
   .vc-due{background:#14140F;color:#BEFF50;border-radius:12px;padding:8px 10px;width:100%}
   .vc-due b{display:block;font-size:18px}
   .vc-bk{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
@@ -529,6 +531,7 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
               <div class="k" style="color:#14140F">Mã đặt phòng</div>
               <div class="vc-code" id="vId"></div>
               <img id="vQr" alt="" style="display:none">
+              <div class="vc-paid" id="vPaidStamp" style="display:none"><span>✓</span>Đã thanh toán đủ</div>
               <div class="vc-due" id="vStubBox" style="display:none"><span id="vStubLabel"></span><b id="vStubMoney"></b></div>
               <div class="vc-bk" id="vBankText"></div>
             </div>
@@ -656,7 +659,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-13 · web 7';
+const PAGE_VERSION = '2026-12-13 · web 8';
 const NEED_SERVER = 10;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -971,7 +974,8 @@ function render(){
   const cancelled = el('status').value === 'Đã hủy';
   setText('vStubLabel', cancelled ? 'Trạng thái' : (total > 0 && due === 0) ? 'Đã thanh toán đủ' : (paid > 0 ? 'Còn lại' : 'Tổng cộng'));
   setText('vStubMoney', cancelled ? 'Đã hủy' : fmtMoney(paid > 0 && due > 0 ? due : total) + ' đ');
-  el('vStubBox').style.display = cancelled ? '' : 'none';   // chỉ hiện khi booking đã hủy; số tiền xem ở khung Thanh toán
+  el('vStubBox').style.display = cancelled ? '' : 'none';
+  el('vPaidStamp').style.display = (!cancelled && total > 0 && due === 0) ? '' : 'none';   // con dấu khi khách đã trả đủ   // chỉ hiện khi booking đã hủy; số tiền xem ở khung Thanh toán
 
   const lines = el('includes').value.split('\n').map(s => s.trim()).filter(Boolean);
   el('vIncludes').innerHTML = lines.map(l => '<li>' + esc(l.replace(/^[✓✔\-•*]\s*/, '')) + '</li>').join('');
