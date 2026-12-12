@@ -654,7 +654,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-12 · web 4';
+const PAGE_VERSION = '2026-12-13 · web 5';
 const NEED_SERVER = 10;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -980,11 +980,11 @@ function render(){
   if (!showBank){ el('vQr').style.display = 'none'; qrKey = ''; }
   if (showBank){
     const info = el('id').value || 'BOOKING';
-    el('vBankText').innerHTML = ('Quét mã để chuyển khoản<br><b>' + esc(SETTINGS.bankCode) + '</b> · ' + esc(SETTINGS.bankAccount) + '<br>' + esc(SETTINGS.bankHolder) + '<br>Nội dung: <b>' + esc(info) + '</b>');
-    const key = [SETTINGS.bankCode, SETTINGS.bankAccount, due, info].join('|');
+    el('vBankText').innerHTML = ('Quét mã · tự nhập số tiền<br><b>' + esc(SETTINGS.bankCode) + '</b> · ' + esc(SETTINGS.bankAccount) + '<br>' + esc(SETTINGS.bankHolder) + '<br>Nội dung: <b>' + esc(info) + '</b>');
+    const key = [SETTINGS.bankCode, SETTINGS.bankAccount, info].join('|');
     if (key !== qrKey){
       qrKey = key; clearTimeout(qrTimer);
-      qrTimer = setTimeout(() => call('apiQr', due, info).then(src => {
+      qrTimer = setTimeout(() => call('apiQr', 0, info) /* QR không kèm số tiền: khách tự nhập */.then(src => {
         if (qrKey !== key) return;
         el('vQr').style.display = src ? '' : 'none';
         if (src) el('vQr').src = src;
