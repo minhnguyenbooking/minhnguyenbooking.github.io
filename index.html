@@ -267,6 +267,8 @@
   .ver{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);line-height:1.7}
   #verTag{letter-spacing:.5px;text-transform:none;font-weight:400}
 
+  .date-warn{color:#FF6A5C;font-size:13px;margin-top:6px;font-weight:600}
+  input.bad{border-color:#FF6A5C!important;box-shadow:0 0 0 2px rgba(255,106,92,.35)}
   /* ====== PHIẾU (mẫu C · kiểu vé) ====== */
   #voucher{width:794px;background:#F5F5EB;color:#14140F;padding:34px 34px 30px;transform-origin:top left;font-family:"Inter Tight",system-ui,-apple-system,Arial,sans-serif;font-size:13px;line-height:1.45;box-shadow:0 1px 6px rgba(0,0,0,.12);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #voucher .k{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#6E6E64;font-weight:600}
@@ -411,7 +413,7 @@ document.addEventListener("DOMContentLoaded",paintThemeBtn);
         <label>Địa chỉ</label><input id="address" list="dlAddress" autocomplete="off"><datalist id="dlAddress"></datalist>
         <div class="row">
           <div><label>Nhận phòng</label><input id="checkIn" type="date"></div>
-          <div><label>Trả phòng</label><input id="checkOut" type="date"></div>
+          <div><label>Trả phòng</label><input id="checkOut" type="date"><div class="date-warn" id="dateWarn" style="display:none">⚠️ Ngày trả phòng phải SAU ngày nhận phòng</div></div>
         </div>
         <div class="row">
           <div><label>Số đêm (tự tính)</label><input id="nights" readonly></div>
@@ -654,7 +656,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-13 · web 6';
+const PAGE_VERSION = '2026-12-13 · web 7';
 const NEED_SERVER = 10;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -932,6 +934,9 @@ function render(){
   setText('vHotel', el('hotel').value);
   setText('vAddress', el('address').value);
   const ci = el('checkIn').value, co = el('checkOut').value;
+  const badDates = !!(ci && co && co <= ci);
+  el('dateWarn').style.display = badDates ? '' : 'none';
+  el('checkOut').classList.toggle('bad', badDates);
   setText('vInBig', shortDate(ci)); setText('vOutBig', shortDate(co));
   setText('vIn', [dowVi(ci), fmtDate(ci)].filter(Boolean).join(' · '));
   setText('vOut', [dowVi(co), fmtDate(co)].filter(Boolean).join(' · '));
@@ -976,7 +981,8 @@ function render(){
   el('vFoot').style.display = SETTINGS.footer ? '' : 'none';
 
   // Khối chuyển khoản + QR
-  const showBank = SETTINGS.bankAccount && due > 0 && !cancelled;
+  // QR không kèm số tiền → luôn hiện (trừ khi đã hủy hoặc khách đã trả đủ)
+  const showBank = SETTINGS.bankAccount && !cancelled && !(total > 0 && due === 0);
   el('vBankText').style.display = showBank ? '' : 'none';
   if (!showBank){ el('vQr').style.display = 'none'; qrKey = ''; }
   if (showBank){
@@ -1006,6 +1012,7 @@ function fit(){
 /* ================= LƯU / XUẤT ================= */
 async function saveBooking(silent){
   if (!el('custName').value.trim()){ toast('⚠️ Nhập tên khách trước khi lưu'); el('custName').focus(); throw new Error('missing'); }
+  if (el('checkIn').value && el('checkOut').value && el('checkOut').value <= el('checkIn').value){ toast('⚠️ Ngày trả phòng phải sau ngày nhận phòng', 4000); el('checkOut').focus(); throw new Error('missing'); }
   const btns = document.querySelectorAll('.actionbar button'); btns.forEach(b => b.disabled = true);
   try{
     const saved = await call('apiSaveBooking', readForm());
