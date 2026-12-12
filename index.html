@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Minh Nguyên Booking</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap&subset=vietnamese" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap&subset=vietnamese" media="print" onload="this.media='all'">
 <style>
   /* ===== Giao diện: hệ "giấy ngà + một màu xanh chanh" (xem design-ctm/design.md) ===== */
   :root{
@@ -267,32 +267,56 @@
   .ver{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);line-height:1.7}
   #verTag{letter-spacing:.5px;text-transform:none;font-weight:400}
 
-  /* ====== PHIẾU ====== */
-  #voucher{width:794px;background:#fff;color:#111;padding:28px 34px 36px;transform-origin:top left;font-family:Arial,Helvetica,sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.12)}
-  .v-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:14px;border-bottom:1px solid #999}
-  .v-logo img{max-height:110px;max-width:280px;display:block}
-  .v-logo .name{font-size:32px;font-weight:800;color:#1f5fbf;letter-spacing:.5px}
-  .v-title{text-align:right}
-  .v-title h1{margin:0 0 4px;font-size:26px}
-  .v-title .date{font-size:12px}
-  .v-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;font-size:13px;line-height:1.35;align-items:start}
-  table.kv{width:100%;border-collapse:collapse}
-  table.kv td{padding:4px 6px;vertical-align:top}
-  table.kv td.k{width:36%}
-  table.kv td.v{font-weight:700}
-  table.kv td.n{font-weight:400}
-  table.kv tr.total td{background:#e6e6e6;font-size:19px;font-weight:800}
-  table.kv tr.due td{color:#b42318;font-weight:800;font-size:15px}
-  .v-right{background:#efefef;padding:4px}
-  .v-right td.k{width:30%}
-  .sub{display:block;font-size:11px;font-style:italic;font-weight:400}
-  .v-bank{display:flex;gap:16px;align-items:center;margin-top:18px;padding:12px 14px;border:1px solid #bbb;border-radius:6px;font-size:13px;line-height:1.5}
-  .v-bank img{width:120px;height:120px}
-  .v-bank h4{margin:0 0 4px;font-size:14px}
-  .v-policy h2{font-size:18px;text-decoration:underline;margin:22px 0 12px}
-  .v-policy h3{font-size:13px;margin:0 0 8px}
-  .v-policy .ptext{font-size:17px;font-weight:700;white-space:pre-line}
-  .v-foot{margin-top:24px;padding-top:10px;border-top:1px solid #ccc;font-size:11px;color:#444;white-space:pre-line}
+  /* ====== PHIẾU (mẫu C · kiểu vé) ====== */
+  #voucher{width:794px;background:#F5F5EB;color:#14140F;padding:34px 34px 30px;transform-origin:top left;font-family:"Inter Tight",system-ui,-apple-system,Arial,sans-serif;font-size:13px;line-height:1.45;box-shadow:0 1px 6px rgba(0,0,0,.12);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #voucher .k{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#6E6E64;font-weight:600}
+  .vc-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+  .vc-logo img{max-height:76px;max-width:300px;display:block}
+  .vc-logo .name{font-size:28px;font-weight:600;letter-spacing:-.6px}
+  .vc-title{text-align:right}
+  .vc-title b{display:block;font-size:20px;letter-spacing:-.3px;color:#14140F}
+  .vc-ticket{display:grid;grid-template-columns:1fr 210px;background:#fff;border-radius:22px;position:relative;overflow:hidden}
+  .vc-main{padding:22px 26px 20px;min-width:0}
+  .vc-stub{background:#BEFF50;padding:22px 18px;text-align:center;border-left:2px dashed #14140F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  .vc-notch{position:absolute;width:30px;height:30px;border-radius:50%;background:#F5F5EB;right:195px}
+  .vc-notch.t{top:-15px}.vc-notch.b{bottom:-15px}
+  .vc-hotel{font-size:22px;font-weight:600;letter-spacing:-.5px;line-height:1.15;margin-top:3px;text-transform:uppercase}
+  .vc-addr{color:#6E6E64;font-size:12px;margin-top:2px}
+  .vc-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:18px 0 16px}
+  .vc-end .big{font-size:44px;font-weight:700;letter-spacing:-1.5px;line-height:1;margin-top:2px}
+  .vc-end .sm{font-size:12px;color:#6E6E64;margin-top:4px}
+  .vc-end.r{text-align:right}
+  .vc-path{display:flex;align-items:center;gap:8px}
+  .vc-path i{flex:1;border-top:2px dashed #14140F}
+  .vc-path span{background:#14140F;color:#BEFF50;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+  .vc-facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E2E2D8;padding-top:12px}
+  .vc-facts > div{padding-right:10px;min-width:0}
+  .vc-facts b,.vc-pax b{display:block;font-size:14px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+  .vc-pax{margin-top:12px;border-top:1px solid #E2E2D8;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vc-code{font-size:20px;font-weight:700;letter-spacing:.5px;overflow-wrap:anywhere}
+  .vc-stub img{width:150px;height:150px;background:#fff;padding:6px;border-radius:10px;image-rendering:pixelated}
+  .vc-due{background:#14140F;color:#BEFF50;border-radius:12px;padding:8px 10px;width:100%}
+  .vc-due b{display:block;font-size:18px}
+  .vc-bk{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+  .vc-lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+  .vc-box{background:#fff;border-radius:18px;padding:16px 18px}
+  .vc-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+  .vc-row > span{color:#6E6E64}
+  .vc-row > b{font-weight:500;white-space:nowrap}
+  .vc-row .sub{display:block;font-size:11px;font-style:italic}
+  .vc-row.sum{border-top:1px solid #E2E2D8;margin-top:6px;padding-top:8px;font-size:16px}
+  .vc-row.sum > span{color:#14140F;font-weight:600}
+  .vc-row.sum > b{font-weight:700}
+  .vc-row.due > span,.vc-row.due > b{color:#14140F;font-weight:700}
+  .vc-incl{margin:6px 0 0;padding:0;list-style:none}
+  .vc-incl li{padding:3px 0 3px 26px;position:relative}
+  .vc-incl li::before{content:"✓";position:absolute;left:0;top:3px;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;background:#BEFF50;font-size:11px;font-weight:700}
+  .vc-policy{margin-top:16px;background:#14140F;color:#F5F5EB;border-radius:18px;padding:14px 18px}
+  #voucher .vc-policy .k{color:#BEFF50}
+  .vc-policy p{margin:4px 0 0;font-size:15px;font-weight:600;white-space:pre-line}
+  .vc-foot{margin-top:16px;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#6E6E64}
+  .vc-foot b{color:#14140F;font-weight:600}
+  .vc-note{margin-top:10px;font-size:11px;color:#6E6E64;white-space:pre-line}
 
   @media print{
     @page{size:A4;margin:8mm}
@@ -301,7 +325,7 @@
     .view{padding:0}.layout{display:block}
     .panel{border:none;padding:0}
     .sizer{height:auto!important;overflow:visible}
-    #voucher{transform:none!important;box-shadow:none;width:100%;padding:0}
+    #voucher{transform:none!important;box-shadow:none;zoom:.92}
   }
   /* ===== Trạng thái đơn hàng (2 bước) + tình trạng tiền (tự tính) ===== */
   .chip.s-ks{background:#FF6A5C;color:#14140F}
@@ -474,47 +498,55 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
       <div class="preview-head"><h2>Xem trước phiếu gửi khách</h2></div>
       <div class="sizer" id="sizer">
         <div id="voucher">
-          <div class="v-head">
-            <div class="v-logo" id="vLogo"></div>
-            <div class="v-title"><h1>Xác nhận đặt phòng</h1><div class="date"><b>Ngày đặt phòng</b>: <span id="vBookedAt"></span></div></div>
+          <div class="vc-top">
+            <div class="vc-logo" id="vLogo"></div>
+            <div class="vc-title"><span class="k">Xác nhận đặt phòng</span><b>Ngày đặt <span id="vBookedAt"></span></b></div>
           </div>
-          <div class="v-body">
-            <table class="kv">
-              <tr><td class="k">Booking ID:</td><td class="v" id="vId"></td></tr>
-              <tr><td class="k">Tên khách hàng:</td><td class="v" id="vName"></td></tr>
-              <tr><td class="k">Điện thoại:</td><td class="v" id="vPhone"></td></tr>
-              <tr class="total"><td class="k">Tổng cộng</td><td id="vTotal"></td></tr>
-              <tr id="vPaidRow"><td class="k">Đã thanh toán:</td><td class="v" id="vPaid"></td></tr>
-              <tr id="vDueRow" class="due"><td class="k">Còn lại:</td><td id="vDue"></td></tr>
-              <tr><td class="k">Người phụ trách booking:</td><td class="n" id="vStaff"></td></tr>
-            </table>
-            <div class="v-right">
-              <table class="kv">
-                <tr><td class="k">Tên khách sạn:</td><td class="v" id="vHotel"></td></tr>
-                <tr><td class="k">Địa chỉ:</td><td class="v" id="vAddress"></td></tr>
-                <tr><td class="k">Từ:</td><td class="v" id="vIn"></td></tr>
-                <tr><td class="k">Đến:</td><td class="v" id="vOut"></td></tr>
-                <tr><td class="k">Số đêm:</td><td class="v" id="vNights"></td></tr>
-                <tr><td class="k">Số lượng phòng:</td><td class="v" id="vRooms"></td></tr>
-                <tr><td class="k">Loại phòng:</td><td class="v" id="vRoomType"></td></tr>
-                <tr id="vPeopleRow"><td class="k">Số người:</td><td class="v" id="vPeople"></td></tr>
-                <tr><td class="k">Giường phụ:<span class="sub" id="vExtraNote"></span></td><td class="n" id="vExtra"></td></tr>
-                <tr id="vChildRow"><td class="k">Phụ thu bé:<span class="sub" id="vChildNote"></span></td><td class="n" id="vChild"></td></tr>
-                <tr><td class="k">Dịch vụ khác:<span class="sub" id="vOtherNote"></span></td><td class="n" id="vOther"></td></tr>
-                <tr><td class="k" style="vertical-align:middle">Ghi chú đơn hàng:</td><td class="n" id="vIncludes"></td></tr>
-              </table>
+          <div class="vc-ticket">
+            <div class="vc-main">
+              <div class="k">Khách sạn</div>
+              <div class="vc-hotel" id="vHotel"></div>
+              <div class="vc-addr" id="vAddress"></div>
+              <div class="vc-route">
+                <div class="vc-end"><div class="k">Nhận phòng</div><div class="big" id="vInBig"></div><div class="sm" id="vIn"></div></div>
+                <div class="vc-path"><i></i><span id="vNights"></span><i></i></div>
+                <div class="vc-end r"><div class="k">Trả phòng</div><div class="big" id="vOutBig"></div><div class="sm" id="vOut"></div></div>
+              </div>
+              <div class="vc-facts">
+                <div><span class="k">Khách</span><b id="vName"></b></div>
+                <div><span class="k">Điện thoại</span><b id="vPhone"></b></div>
+                <div><span class="k">Loại phòng</span><b id="vRoomType"></b></div>
+                <div><span class="k">Số phòng</span><b id="vRooms"></b></div>
+              </div>
+              <div class="vc-pax">
+                <div id="vPeopleRow"><span class="k">Số người</span><b id="vPeople"></b></div>
+                <div><span class="k">Người phụ trách</span><b id="vStaff"></b></div>
+              </div>
             </div>
+            <div class="vc-stub">
+              <div class="k" style="color:#14140F">Mã đặt phòng</div>
+              <div class="vc-code" id="vId"></div>
+              <img id="vQr" alt="" style="display:none">
+              <div class="vc-due"><span id="vStubLabel">Còn lại</span><b id="vStubMoney"></b></div>
+              <div class="vc-bk" id="vBankText"></div>
+            </div>
+            <div class="vc-notch t"></div><div class="vc-notch b"></div>
           </div>
-          <div class="v-bank" id="vBank">
-            <img id="vQr" alt="" style="display:none">
-            <div id="vBankText"></div>
+          <div class="vc-lower">
+            <div class="vc-box"><div class="k">Thanh toán</div>
+              <div class="vc-row" id="vRoomRow"><span id="vRoomCalc"></span><b id="vRoomMoney"></b></div>
+              <div class="vc-row" id="vExtraRow"><span>Giường phụ<span class="sub" id="vExtraNote"></span></span><b id="vExtra"></b></div>
+              <div class="vc-row" id="vChildRow"><span>Phụ thu bé<span class="sub" id="vChildNote"></span></span><b id="vChild"></b></div>
+              <div class="vc-row" id="vOtherRow"><span>Dịch vụ khác<span class="sub" id="vOtherNote"></span></span><b id="vOther"></b></div>
+              <div class="vc-row sum"><span>Tổng cộng</span><b id="vTotal"></b></div>
+              <div class="vc-row" id="vPaidRow"><span>Đã thanh toán</span><b id="vPaid"></b></div>
+              <div class="vc-row due" id="vDueRow"><span>Còn lại</span><b id="vDue"></b></div>
+            </div>
+            <div class="vc-box" id="vInclBox"><div class="k">Giá phòng bao gồm</div><ul class="vc-incl" id="vIncludes"></ul></div>
           </div>
-          <div class="v-policy">
-            <h2>Chính sách hủy hoặc đổi phòng</h2>
-            <h3>1. Điều kiện hủy phòng</h3>
-            <div class="ptext" id="vPolicy"></div>
-          </div>
-          <div class="v-foot" id="vFoot"></div>
+          <div class="vc-policy"><div class="k">Chính sách huỷ hoặc thay đổi</div><p id="vPolicy"></p></div>
+          <div class="vc-foot"><span id="vEmail"></span><span>Cảm ơn quý khách đã tin tưởng <b id="vCompany"></b></span></div>
+          <div class="vc-note" id="vFoot"></div>
         </div>
       </div>
     </div>
@@ -622,7 +654,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-12 · web 3';
+const PAGE_VERSION = '2026-12-12 · web 4';
 const NEED_SERVER = 10;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -875,6 +907,10 @@ function peopleText(adults, children, ages){
   return parts.join(', ');
 }
 
+const DOW_VI = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+function dowVi(s){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? DOW_VI[new Date(+m[1], m[2]-1, +m[3]).getDay()] : ''; }
+function shortDate(s){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? m[3] + '.' + m[2] : '--.--'; }
+
 /* ================= VẼ PHIẾU ================= */
 let qrKey = '', qrTimer;
 function render(){
@@ -891,45 +927,60 @@ function render(){
   el('vLogo').innerHTML = LOGO ? ('<img src="' + (LOGO) + '" alt="">') : ('<div class="name">' + (esc(SETTINGS.company||'')) + '</div>');
   setText('vBookedAt', fmtDateTime(el('bookedAt').value));
   setText('vId', el('id').value || '(lưu để tạo mã)');
-  setText('vName', el('custName').value);
-  setText('vPhone', el('custPhone').value);
-  setText('vTotal', fmtMoney(total) + ' VND');
-  el('vPaidRow').style.display = paid > 0 ? '' : 'none';
-  el('vDueRow').style.display = paid > 0 ? '' : 'none';
-  setText('vPaid', fmtMoney(paid) + ' VND');
-  setText('vDue', fmtMoney(due) + ' VND');
-  el('vStaff').innerHTML = ('Họ tên: <b>' + (esc(SETTINGS.staffName)) + '</b><br>Điện thoại: <b>' + (esc(SETTINGS.staffPhone)) + '</b>') + (SETTINGS.staffEmail ? ('<br>Email: <b>' + (esc(SETTINGS.staffEmail)) + '</b>') : '');
-
-  setText('vHotel', el('hotel').value.toUpperCase());
+  setText('vName', el('custName').value || '—');
+  setText('vPhone', el('custPhone').value || '—');
+  setText('vHotel', el('hotel').value);
   setText('vAddress', el('address').value);
-  setText('vIn', fmtDate(el('checkIn').value));
-  setText('vOut', fmtDate(el('checkOut').value));
-  setText('vNights', n);
-  setText('vRooms', el('rooms').value);
-  setText('vRoomType', el('roomType').value);
+  const ci = el('checkIn').value, co = el('checkOut').value;
+  setText('vInBig', shortDate(ci)); setText('vOutBig', shortDate(co));
+  setText('vIn', [dowVi(ci), fmtDate(ci)].filter(Boolean).join(' · '));
+  setText('vOut', [dowVi(co), fmtDate(co)].filter(Boolean).join(' · '));
+  setText('vNights', n + ' đêm');
+  setText('vRooms', el('rooms').value || '1');
+  setText('vRoomType', el('roomType').value || '—');
   const people = peopleText(el('adults').value, el('children').value, el('childAges').value);
   setText('vPeople', people);
-  el('vPeopleRow').style.display = people ? '' : 'none';
-  const childFee = money(el('childFee').value);
-  setText('vChild', fmtMoney(childFee) + ' VND');
-  setText('vChildNote', el('childFeeNote').value ? '(' + el('childFeeNote').value + ')' : '');
-  el('vChildRow').style.display = childFee > 0 ? '' : 'none';
-  setText('vExtra', fmtMoney(money(el('extraBed').value)) + ' VND');
-  setText('vExtraNote', el('extraBedNote').value ? '(' + el('extraBedNote').value + ')' : '');
-  setText('vOther', fmtMoney(money(el('otherSvc').value)) + ' VND');
-  setText('vOtherNote', el('otherSvcNote').value ? '(' + el('otherSvcNote').value + ')' : '');
+  el('vPeopleRow').style.visibility = people ? '' : 'hidden';
+  setText('vStaff', [SETTINGS.staffName, SETTINGS.staffPhone].filter(Boolean).join(' · ') || '—');
+  setText('vEmail', SETTINGS.staffEmail ? 'Email: ' + SETTINGS.staffEmail : '');
+  setText('vCompany', SETTINGS.company || 'Minh Nguyên Booking');
+
+  const unit = money(el('unitPrice').value), rooms = Number(el('rooms').value) || 1, roomMoney = unit * n * rooms;
+  setText('vRoomCalc', 'Tiền phòng (' + fmtMoney(unit) + ' × ' + n + ' đêm' + (rooms > 1 ? ' × ' + rooms + ' phòng' : '') + ')');
+  setText('vRoomMoney', fmtMoney(roomMoney) + ' đ');
+  el('vRoomRow').style.display = roomMoney > 0 ? '' : 'none';
+  const showLine = (row, val, valId, noteId, noteVal) => {
+    setText(valId, fmtMoney(val) + ' đ');
+    setText(noteId, noteVal ? '(' + noteVal + ')' : '');
+    el(row).style.display = val > 0 ? '' : 'none';
+  };
+  showLine('vExtraRow', money(el('extraBed').value), 'vExtra', 'vExtraNote', el('extraBedNote').value);
+  showLine('vChildRow', money(el('childFee').value), 'vChild', 'vChildNote', el('childFeeNote').value);
+  showLine('vOtherRow', money(el('otherSvc').value), 'vOther', 'vOtherNote', el('otherSvcNote').value);
+  setText('vTotal', fmtMoney(total) + ' đ');
+  el('vPaidRow').style.display = paid > 0 ? '' : 'none';
+  el('vDueRow').style.display = paid > 0 ? '' : 'none';
+  setText('vPaid', fmtMoney(paid) + ' đ');
+  setText('vDue', fmtMoney(due) + ' đ');
+  // Cuống vé: còn nợ → "Còn lại"; trả đủ → "Đã thanh toán đủ"; chưa có tiền → "Tổng cộng"
+  const cancelled = el('status').value === 'Đã hủy';
+  setText('vStubLabel', cancelled ? 'Trạng thái' : (total > 0 && due === 0) ? 'Đã thanh toán đủ' : (paid > 0 ? 'Còn lại' : 'Tổng cộng'));
+  setText('vStubMoney', cancelled ? 'Đã hủy' : fmtMoney(paid > 0 && due > 0 ? due : total) + ' đ');
+
   const lines = el('includes').value.split('\n').map(s => s.trim()).filter(Boolean);
-  el('vIncludes').innerHTML = lines.length ? 'Giá phòng bao gồm:<br>' + lines.map(l => '✓ ' + esc(l)).join('<br>') : '';
+  el('vIncludes').innerHTML = lines.map(l => '<li>' + esc(l.replace(/^[✓✔\-•*]\s*/, '')) + '</li>').join('');
+  el('vInclBox').style.visibility = lines.length ? '' : 'hidden';
   setText('vPolicy', el('policy').value);
   setText('vFoot', SETTINGS.footer || '');
   el('vFoot').style.display = SETTINGS.footer ? '' : 'none';
 
   // Khối chuyển khoản + QR
-  const showBank = SETTINGS.bankAccount && due > 0 && el('status').value !== 'Đã hủy';
-  el('vBank').style.display = showBank ? '' : 'none';
+  const showBank = SETTINGS.bankAccount && due > 0 && !cancelled;
+  el('vBankText').style.display = showBank ? '' : 'none';
+  if (!showBank){ el('vQr').style.display = 'none'; qrKey = ''; }
   if (showBank){
     const info = el('id').value || 'BOOKING';
-    el('vBankText').innerHTML = ('<h4>Thông tin chuyển khoản</h4>Ngân hàng: <b>' + (esc(SETTINGS.bankCode)) + '</b><br>Số tài khoản: <b>' + (esc(SETTINGS.bankAccount)) + '</b><br>Chủ tài khoản: <b>' + (esc(SETTINGS.bankHolder)) + '</b><br>Số tiền: <b>' + (fmtMoney(due)) + ' VND</b><br>Nội dung: <b>' + (esc(info)) + '</b>');
+    el('vBankText').innerHTML = ('Quét mã để chuyển khoản<br><b>' + esc(SETTINGS.bankCode) + '</b> · ' + esc(SETTINGS.bankAccount) + '<br>' + esc(SETTINGS.bankHolder) + '<br>Nội dung: <b>' + esc(info) + '</b>');
     const key = [SETTINGS.bankCode, SETTINGS.bankAccount, due, info].join('|');
     if (key !== qrKey){
       qrKey = key; clearTimeout(qrTimer);
@@ -984,7 +1035,7 @@ el('btnPng').onclick = async () => {
   const v = el('voucher'), old = v.style.transform;
   v.style.transform = 'none';
   try{
-    const c = await html2canvas(v, { scale:2, backgroundColor:'#fff', useCORS:true });
+    const c = await html2canvas(v, { scale:2, backgroundColor:'#F5F5EB', useCORS:true });
     const a = document.createElement('a'); a.download = fileName() + '.png'; a.href = c.toDataURL('image/png');
     document.body.appendChild(a); a.click(); a.remove();
     toast('✅ Đã tải ảnh phiếu');
