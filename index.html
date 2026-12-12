@@ -269,6 +269,48 @@
 
   .date-warn{color:#FF6A5C;font-size:13px;margin-top:6px;font-weight:600}
   input.bad{border-color:#FF6A5C!important;box-shadow:0 0 0 2px rgba(255,106,92,.35)}
+  /* ====== HOÁ ĐƠN (chỉ khi khách đã trả đủ) ====== */
+  #invStage{position:fixed;left:-10000px;top:0;pointer-events:none}
+  .iv{width:794px;background:#F5F5EB;color:#14140F;padding:34px;font-family:"Inter Tight",system-ui,-apple-system,Arial,sans-serif;font-size:13px;line-height:1.45}
+  .iv .k{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#6E6E64;font-weight:600}
+  .iv-sheet{background:#fff;border-radius:22px;padding:28px 30px 26px}
+  .iv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+  .iv-logo img{max-height:70px;max-width:300px;display:block}
+  .iv-logo .name{font-size:26px;font-weight:600;letter-spacing:-.6px}
+  .iv-title{text-align:right}
+  .iv-title h1{margin:0;font-size:40px;font-weight:700;letter-spacing:-1.4px;line-height:1}
+  .iv-no{display:inline-block;margin-top:10px;background:#14140F;color:#BEFF50;border-radius:999px;padding:5px 14px;font-weight:600;font-size:13px;letter-spacing:.4px}
+  .iv-date{margin-top:6px;color:#6E6E64;font-size:12px}
+  .iv-parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .iv-party{background:#F5F5EB;border-radius:16px;padding:14px 16px}
+  .iv-party b{display:block;font-size:15px;font-weight:600;margin:4px 0 2px}
+  .iv-party div{color:#4A4A42}
+  .iv-stay{display:flex;align-items:center;gap:24px;margin-top:16px;border:1px solid #E2E2D8;border-radius:16px;padding:12px 16px}
+  .iv-stay .h{flex:1;min-width:0}
+  .iv-stay .h b{display:block;font-size:16px;font-weight:600;text-transform:uppercase}
+  .iv-dates{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;white-space:nowrap}
+  .iv-pill{background:#BEFF50;border-radius:999px;padding:3px 10px;font-size:12px}
+  .iv table{width:100%;border-collapse:collapse;margin-top:18px}
+  .iv th{text-align:left;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#6E6E64;font-weight:600;padding:0 0 8px;border-bottom:2px solid #14140F}
+  .iv th.r,.iv td.r{text-align:right}
+  .iv td{padding:11px 0;border-bottom:1px solid #E2E2D8;vertical-align:top}
+  .iv td .s{display:block;font-size:12px;color:#6E6E64}
+  .iv td.n,.iv th.n{width:56px;text-align:center}
+  .iv-bottom{display:grid;grid-template-columns:1fr 290px;gap:24px;margin-top:18px;align-items:start}
+  .iv-note{color:#6E6E64;font-size:12px;line-height:1.6}
+  .iv-note b{color:#14140F}
+  .iv-words{margin-top:14px;font-size:12px;color:#6E6E64;font-style:italic}
+  .iv-sum .row{display:flex;justify-content:space-between;padding:5px 0}
+  .iv-sum .row span{color:#6E6E64}
+  .iv-total{display:flex;justify-content:space-between;align-items:center;background:#14140F;color:#F5F5EB;border-radius:14px;padding:12px 16px;margin:8px 0}
+  .iv-total b{font-size:22px;color:#BEFF50;font-weight:700}
+  .iv-sum .paid b{color:#1E7A35}
+  .iv-sum .due{border-top:1px solid #E2E2D8;margin-top:4px;padding-top:9px;font-weight:700}
+  .iv-sum .due span,.iv-sum .due b{color:#14140F}
+  .iv-foot{display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#6E6E64}
+  .iv-foot b{color:#14140F}
+  .inv-img{display:block;width:100%;height:auto;border-radius:14px;background:#F5F5EB}
+  .inv-hint{font-size:13px;color:var(--muted);margin:10px 0 4px}
   /* ====== PHIẾU (mẫu C · kiểu vé) ====== */
   #voucher{width:794px;background:#F5F5EB;color:#14140F;padding:34px 34px 30px;transform-origin:top left;font-family:"Inter Tight",system-ui,-apple-system,Arial,sans-serif;font-size:13px;line-height:1.45;box-shadow:0 1px 6px rgba(0,0,0,.12);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #voucher .k{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#6E6E64;font-weight:600}
@@ -493,6 +535,7 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
         <button class="primary" id="btnSave">💾 Lưu</button>
         <button id="btnPdf">⬇️ PDF / In</button>
         <button id="btnPng">🖼️ Tải ảnh</button>
+        <button id="btnInvoice">🧾 Xuất hoá đơn</button>
         <button id="btnNew">➕ Booking mới</button>
         <button id="btnDelete" class="danger" style="display:none">🗑️ Xóa booking</button>
       </div>
@@ -619,6 +662,23 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
   </form>
 </div>
 
+<!-- ================== HOÁ ĐƠN (ảnh để gửi khách) ================== -->
+<div id="invStage"></div>
+<div class="rp-overlay" id="invModal" style="display:none;z-index:45">
+  <div class="rp-box" role="dialog" aria-modal="true" aria-labelledby="invTitle">
+    <div class="rp-top">
+      <div><div class="rp-eyebrow">Gửi khách</div><h2 id="invTitle">Hoá đơn</h2></div>
+      <button type="button" class="rp-x" id="invClose" aria-label="Đóng">✕</button>
+    </div>
+    <img class="inv-img" id="invImg" alt="Hoá đơn">
+    <div class="inv-hint">Bấm <b>📋 Copy ảnh</b> rồi dán (⌘ + V) vào Zalo / Messenger. Trên điện thoại: giữ ngón tay lên ảnh → Lưu ảnh.</div>
+    <div class="rp-actions">
+      <button type="button" class="primary" id="invCopy">📋 Copy ảnh</button>
+      <button type="button" id="invSave">⬇️ Lưu ảnh</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================== BÁO CÁO TIỀN CỦA 1 BOOKING (nội bộ) ================== -->
 <div class="rp-overlay" id="reportModal" style="display:none">
   <div class="rp-box" role="dialog" aria-modal="true" aria-labelledby="rpTitle">
@@ -629,6 +689,7 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
     <div id="rpBody"></div>
     <div class="rp-actions">
       <button type="button" class="primary" id="rpEdit">✏️ Mở biểu mẫu (sửa / in phiếu khách)</button>
+      <button type="button" id="rpInvoice">🧾 Xuất hoá đơn</button>
       <button type="button" id="rpPrint">🖨️ In báo cáo</button>
     </div>
   </div>
@@ -659,7 +720,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-13 · web 8';
+const PAGE_VERSION = '2026-12-13 · web 9';
 const NEED_SERVER = 10;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -1251,7 +1312,7 @@ function openReport(id){
 function closeReport(){ el('reportModal').style.display = 'none'; document.body.classList.remove('rp-open'); RP_ID = ''; }
 el('rpClose').onclick = closeReport;
 el('reportModal').addEventListener('click', e => { if (e.target === el('reportModal')) closeReport(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && RP_ID) closeReport(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (el('invModal').style.display !== 'none') closeInvoice(); else if (RP_ID) closeReport(); });
 el('rpEdit').onclick = () => {
   const b = BOOKINGS.find(x => x.id === RP_ID); if (!b) return;
   if (dirty && el('id').value !== b.id && !confirm('Booking đang sửa chưa lưu. Bỏ qua?')) return;
@@ -1261,6 +1322,131 @@ el('rpPrint').onclick = () => {
   const old = document.title; document.title = 'BaoCao_' + RP_ID;
   document.body.classList.add('print-report');
   setTimeout(() => { window.print(); document.title = old; document.body.classList.remove('print-report'); }, 200);
+};
+
+/* ================= HOÁ ĐƠN ================= */
+// Đọc số thành chữ tiếng Việt: 1480000 → "Một triệu bốn trăm tám mươi nghìn đồng"
+function soThanhChu(num){
+  num = Math.round(Number(num) || 0);
+  if (num === 0) return 'Không đồng';
+  const cs = ['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+  const doc3 = (n, full) => {
+    const tr = Math.floor(n / 100), ch = Math.floor(n % 100 / 10), dv = n % 10, out = [];
+    if (full || tr) out.push(cs[tr] + ' trăm');
+    if (ch === 0 && dv && (full || tr)) out.push('lẻ');
+    if (ch === 1) out.push('mười'); else if (ch > 1) out.push(cs[ch] + ' mươi');
+    if (dv) out.push(dv === 1 && ch > 1 ? 'mốt' : dv === 5 && ch > 0 ? 'lăm' : dv === 4 && ch > 1 ? 'tư' : cs[dv]);
+    return out.join(' ');
+  };
+  const units = ['', ' nghìn', ' triệu', ' tỷ'], groups = [];
+  while (num > 0){ groups.push(num % 1000); num = Math.floor(num / 1000); }
+  const parts = [];
+  for (let i = groups.length - 1; i >= 0; i--){
+    const g = groups[i]; if (!g) continue;
+    const unit = units[i] || '';
+    parts.push(doc3(g, i < groups.length - 1) + unit);
+  }
+  const s = parts.join(' ').replace(/\s+/g, ' ').trim() + ' đồng';
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function invoiceHtml(b){
+  const n = v => Number(v) || 0, nightsN = n(b.nights), roomsN = n(b.rooms) || 1, unit = n(b.unitPrice);
+  const room = unit * nightsN * roomsN, total = n(b.total), paid = n(b.paid), due = Math.max(0, total - paid);
+  const today = new Date(), dd = String(today.getDate()).padStart(2,'0') + '/' + String(today.getMonth()+1).padStart(2,'0') + '/' + today.getFullYear();
+  const row = (name, sub, qty, price, sum) => '<tr><td>' + esc(name) + (sub ? '<span class="s">' + esc(sub) + '</span>' : '') + '</td><td class="n">' + qty + '</td><td class="r">' + price + '</td><td class="r"><b>' + sum + '</b></td></tr>';
+  let rows = '';
+  if (room) rows += row('Tiền phòng' + (b.roomType ? ' ' + b.roomType : ''), fmtMoney(unit) + ' × ' + nightsN + ' đêm × ' + roomsN + ' phòng', roomsN, fmtMoney(unit), fmtMoney(room));
+  if (n(b.extraBed)) rows += row('Giường phụ', b.extraBedNote, 1, fmtMoney(b.extraBed), fmtMoney(b.extraBed));
+  if (n(b.childFee)) rows += row('Phụ thu bé', b.childFeeNote || (b.childAges ? 'Bé ' + b.childAges + ' tuổi' : ''), 1, fmtMoney(b.childFee), fmtMoney(b.childFee));
+  if (n(b.otherSvc)) rows += row('Dịch vụ khác', b.otherSvcNote, 1, fmtMoney(b.otherSvc), fmtMoney(b.otherSvc));
+  const adj = total - room - n(b.extraBed) - n(b.childFee) - n(b.otherSvc);
+  if (adj) rows += row(adj > 0 ? 'Phụ phí' : 'Giảm giá', '', 1, fmtMoney(adj), fmtMoney(adj));
+  if (!rows) rows = row('Dịch vụ đặt phòng', b.hotel, 1, fmtMoney(total), fmtMoney(total));
+  const company = SETTINGS.company || 'Minh Nguyên Booking';
+  const logo = LOGO ? '<img src="' + LOGO + '" alt="">' : '<div class="name">' + esc(company) + '</div>';
+  const staff = [SETTINGS.staffName ? 'Phụ trách: ' + SETTINGS.staffName : '', SETTINGS.staffPhone].filter(Boolean).join(' · ');
+  return '<div class="iv"><div class="iv-sheet">' +
+    '<div class="iv-head"><div class="iv-logo">' + logo + '</div><div class="iv-title"><h1>HOÁ ĐƠN</h1><div class="iv-no">Số: HD-' + esc(b.id) + '</div><div class="iv-date">Ngày xuất: ' + dd + '</div></div></div>' +
+    '<div class="iv-parties">' +
+      '<div class="iv-party"><span class="k">Bên cung cấp dịch vụ</span><b>' + esc(company) + '</b><div>' + esc(staff) + (SETTINGS.staffEmail ? '<br>' + esc(SETTINGS.staffEmail) : '') + '</div></div>' +
+      '<div class="iv-party"><span class="k">Khách hàng</span><b>' + esc(b.custName || '—') + '</b><div>Điện thoại: ' + esc(b.custPhone || '—') + '<br>Mã đặt phòng: <b style="display:inline;font-size:13px">' + esc(b.id) + '</b></div></div>' +
+    '</div>' +
+    '<div class="iv-stay"><div class="h"><span class="k">Khách sạn</span><b>' + esc(b.hotel || '—') + '</b></div><div class="iv-dates">' + esc(fmtDate(b.checkIn)) + ' <span class="iv-pill">' + nightsN + ' đêm</span> ' + esc(fmtDate(b.checkOut)) + '</div></div>' +
+    '<table><tr><th>Nội dung</th><th class="n">SL</th><th class="r">Đơn giá</th><th class="r">Thành tiền</th></tr>' + rows + '</table>' +
+    '<div class="iv-bottom"><div>' +
+      (SETTINGS.bankAccount ? '<div class="iv-note"><span class="k">Thanh toán chuyển khoản</span><br>Ngân hàng <b>' + esc(SETTINGS.bankCode) + '</b> · STK <b>' + esc(SETTINGS.bankAccount) + '</b><br>Chủ tài khoản <b>' + esc(SETTINGS.bankHolder) + '</b><br>Nội dung: <b>' + esc(b.id) + '</b></div>' : '') +
+      '<div class="iv-words">Bằng chữ: ' + soThanhChu(total) + '</div></div>' +
+      '<div class="iv-sum"><div class="row"><span>Cộng tiền dịch vụ</span><b>' + fmtMoney(total) + '</b></div>' +
+      '<div class="iv-total"><span>Tổng cộng</span><b>' + fmtMoney(total) + ' đ</b></div>' +
+      '<div class="row paid"><span>Đã thanh toán</span><b>' + fmtMoney(paid) + ' đ</b></div>' +
+      '<div class="row due"><span>Còn lại</span><b>' + fmtMoney(due) + ' đ</b></div></div>' +
+    '</div></div>' +
+    '<div class="iv-foot"><span>Cảm ơn quý khách đã tin tưởng <b>' + esc(company) + '</b>!</span><span>HD-' + esc(b.id) + '</span></div></div>';
+}
+// Con dấu đỏ "ĐÃ THANH TOÁN" vẽ thẳng lên ảnh (nghiêng, viền đôi, vân mực loang)
+function drawStamp(canvas, sub){
+  const W = canvas.width, scale = W / 794;
+  const s = document.createElement('canvas'); s.width = Math.round(560 * scale); s.height = Math.round(190 * scale);
+  const c = s.getContext('2d'), red = '#D62828';
+  c.scale(scale, scale);
+  const rr = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); };
+  c.strokeStyle = red; c.fillStyle = red;
+  c.lineWidth = 6; rr(10, 10, 540, 170, 18); c.stroke();
+  c.lineWidth = 2.5; rr(22, 22, 516, 146, 10); c.stroke();
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '800 62px "Inter Tight", Arial, sans-serif'; c.fillText('ĐÃ THANH TOÁN', 280, 86, 490);
+  c.font = '700 17px "Inter Tight", Arial, sans-serif';
+  if (c.letterSpacing !== undefined) c.letterSpacing = '3px';
+  c.fillText(sub, 280, 140, 480);
+  // vân mực: đục ngẫu nhiên các chấm nhỏ
+  c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation = 'destination-out';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 2600; i++){ c.globalAlpha = .25 + rnd() * .75; c.beginPath(); c.arc(rnd()*s.width, rnd()*s.height, (.4 + rnd()*1.6) * scale, 0, 7); c.fill(); }
+  const g = canvas.getContext('2d');
+  g.save(); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = .86; g.translate(W / 2, canvas.height * .52); g.rotate(-16 * Math.PI / 180);
+  g.drawImage(s, -s.width / 2, -s.height / 2); g.restore();
+}
+let INV_BLOB = null, INV_NAME = '';
+async function exportInvoice(b){
+  if (!b) return;
+  const total = Number(b.total) || 0, paid = Number(b.paid) || 0;
+  if (b.status === 'Đã hủy'){ toast('⚠️ Booking đã hủy, không xuất hoá đơn', 4000); return; }
+  if (!(total > 0 && paid >= total)){ toast('⚠️ Chỉ xuất hoá đơn khi khách đã trả đủ (còn ' + fmtMoney(Math.max(0, total - paid)) + ' đ)', 5000); return; }
+  toast('Đang tạo hoá đơn...', 15000);
+  try { await loadHtml2canvas(); } catch(e){ toast('❌ ' + e.message, 6000); return; }
+  const stage = el('invStage'); stage.innerHTML = invoiceHtml(b);
+  try{
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = await html2canvas(stage.firstElementChild, { scale:2, backgroundColor:'#F5F5EB', useCORS:true });
+    const co = (SETTINGS.company || 'Minh Nguyên Booking').toUpperCase();
+    const t = new Date(), dd = String(t.getDate()).padStart(2,'0') + '/' + String(t.getMonth()+1).padStart(2,'0') + '/' + t.getFullYear();
+    drawStamp(canvas, co + ' · ' + dd);
+    INV_BLOB = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    INV_NAME = 'HoaDon_' + b.id + (b.custName ? '_' + b.custName.trim().replace(/\s+/g,'_') : '') + '.png';
+    el('invImg').src = URL.createObjectURL(INV_BLOB);
+    el('invTitle').textContent = 'Hoá đơn HD-' + b.id;
+    el('invModal').style.display = 'flex'; document.body.classList.add('rp-open');
+    toast('✅ Hoá đơn đã sẵn sàng');
+  } catch(e){ toast('❌ Không tạo được hoá đơn: ' + (e.message || e), 6000); }
+  finally { stage.innerHTML = ''; }
+}
+function closeInvoice(){ el('invModal').style.display = 'none'; if (!RP_ID) document.body.classList.remove('rp-open'); }
+el('invClose').onclick = closeInvoice;
+el('invModal').addEventListener('click', e => { if (e.target === el('invModal')) closeInvoice(); });
+el('invSave').onclick = () => {
+  if (!INV_BLOB) return;
+  const a = document.createElement('a'); a.download = INV_NAME; a.href = el('invImg').src;
+  document.body.appendChild(a); a.click(); a.remove(); toast('✅ Đã lưu ảnh hoá đơn');
+};
+el('invCopy').onclick = async () => {
+  if (!INV_BLOB) return;
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': INV_BLOB })]); toast('✅ Đã copy ảnh. Dán (⌘ + V) vào Zalo / Messenger'); }
+  catch(e){ toast('⚠️ Trình duyệt không cho copy ảnh. Bấm "Lưu ảnh" hoặc giữ ngón tay lên ảnh → Lưu.', 6000); }
+};
+el('rpInvoice').onclick = () => exportInvoice(BOOKINGS.find(x => x.id === RP_ID));
+el('btnInvoice').onclick = async () => {
+  let saved; try { saved = await saveBooking(true); } catch(e){ return; }
+  exportInvoice(saved);
 };
 
 /* ================= CÀI ĐẶT ================= */
