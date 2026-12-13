@@ -37,13 +37,44 @@
   .demo{margin:10px 16px 0;border-radius:14px;background:var(--lock);color:#6B4E00;padding:8px 16px;font-size:13px;border:1px solid #F1DC94}
   .view{display:none;padding:16px}
   .view.on{display:block}
-  .layout{display:grid;grid-template-columns:440px minmax(0,1fr);gap:16px;align-items:start}
-  @media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
+  .layout{display:grid;grid-template-columns:var(--formw,440px) 14px minmax(0,1fr);gap:0;align-items:start}
+  /* Thanh kéo giữa biểu mẫu và phiếu (máy tính) */
+  .splitter{align-self:stretch;cursor:col-resize;display:flex;align-items:center;justify-content:center;touch-action:none;min-height:calc(100vh - 110px)}
+  .splitter::before{content:'';width:4px;height:56px;border-radius:4px;background:var(--line);transition:background .15s,height .15s}
+  .splitter:hover::before,.splitter.drag::before{background:var(--c-lime);height:96px}
+  body.dragging{cursor:col-resize;user-select:none}
+  .layout > .preview-panel{max-height:calc(100vh - 110px);overflow:auto}
+  .mtabs{display:none}
+  @media (max-width:960px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .splitter{display:none}
+    .layout > .preview-panel{max-height:none;overflow:visible}
+    /* Điện thoại: 2 nút chuyển Điền thông tin / Xem phiếu */
+    .mtabs{display:flex;gap:6px;margin:0 0 12px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+    .mtabs button{flex:1;border:none;background:transparent;color:var(--ink);padding:10px 8px;border-radius:999px;font:inherit;font-size:15px;font-weight:600}
+    .mtabs button.on{background:var(--c-lime);color:#14140F}
+    .layout.m-preview .form-panel > :not(.actionbar){display:none}
+    .layout.m-preview .form-panel{padding:0;border:none;background:transparent}
+    .layout.m-form .preview-panel{display:none}
+    /* Thanh nút dính đáy màn hình */
+    #viewEdit{padding-bottom:96px}
+    #viewEdit .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+    #viewEdit .actionbar button{flex:0 0 auto;white-space:nowrap;padding:11px 16px;font-size:15px}
+    #viewEdit .actionbar::-webkit-scrollbar{display:none}
+  }
+  @media (max-width:600px){
+    .view{padding:10px}
+    fieldset{margin-bottom:18px}
+    input,select,textarea{padding:12px 13px}
+    .dr-btn{padding:13px 14px}
+    .cal-g button{height:44px;font-size:15px}
+    .np-row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  }
 
   /* Khung trắng bo lớn, không đổ bóng */
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:20px}
   .form-panel{max-height:calc(100vh - 110px);overflow:auto}
-  @media (max-width:960px){.form-panel{max-height:none}}
+  @media (max-width:960px){.form-panel{max-height:none;overflow:visible}}
   @media (max-width:600px){.panel{padding:16px;border-radius:18px}}
   fieldset{border:none;padding:0;margin:0 0 24px}
   .dr-wrap{position:relative}
@@ -51,6 +82,8 @@
   .dr-btn:hover,.dr-btn.on{border-color:var(--c-lime)}
   .dr-btn.bad{border-color:#FF6A5C}
   .dr-btn b{font-weight:600}
+  .dr-btn .ic{flex:0 0 auto}
+  #drText{flex:1 1 0;min-width:0}
   .dr-btn .nn{margin-left:auto;background:var(--c-lime);color:#14140F;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
   .dr-btn .nn:empty{display:none}
   .cal-pop{position:fixed;z-index:60;top:0;left:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:12px 14px 14px;width:max-content;max-width:calc(100vw - 24px)}
@@ -111,7 +144,7 @@
 
   .preview-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
   .preview-head h2{font-size:18px;font-weight:500;letter-spacing:-.36px;margin:0;color:var(--ink)}
-  .sizer{overflow:hidden;border-radius:10px}
+  .sizer{overflow:hidden;border-radius:10px;margin:0 auto}
   .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:var(--r-pill);font-size:14px;z-index:50;display:none;max-width:calc(100% - 32px)}
 
   /* Danh sách */
@@ -188,14 +221,15 @@
   .card:hover{border-color:var(--ink);border-left-color:inherit}
 
   /* Khung xem trước phiếu: dải tối như website gốc */
-  .layout > .panel:not(.form-panel){background:var(--ink);border-color:var(--ink)}
+  .layout > .preview-panel{background:var(--ink);border-color:var(--ink)}
   .preview-head h2{color:#fff}
   .preview-head h2::before{content:"Khách thấy";display:inline-block;margin-right:10px;padding:3px 12px;border-radius:var(--r-pill);background:var(--c-pink);color:var(--ink);font-size:13px;vertical-align:middle}
 
   /* Nút phụ có màu */
   #btnPdf{background:var(--c-cyan);border-color:var(--c-cyan)}
   #btnPng{background:var(--c-purple);border-color:var(--c-purple)}
-  #btnPdf:hover,#btnPng:hover{filter:brightness(.95)}
+  #btnCopyInfo{background:var(--c-pink);border-color:var(--c-pink);color:#14140F}
+  #btnPdf:hover,#btnPng:hover,#btnCopyInfo:hover{filter:brightness(.95)}
   #btnAuto{background:var(--c-yellow-soft);border-color:var(--c-yellow)}
 
   /* Tab đang chọn: nền đen chữ xanh chanh */
@@ -219,14 +253,14 @@
   :root[data-theme="dark"] legend,
   :root[data-theme="dark"] .stat, :root[data-theme="dark"] .stat .k,
   :root[data-theme="dark"] .chip,
-  :root[data-theme="dark"] button.primary, :root[data-theme="dark"] #btnPdf, :root[data-theme="dark"] #btnPng,
+  :root[data-theme="dark"] button.primary, :root[data-theme="dark"] #btnPdf, :root[data-theme="dark"] #btnPng, :root[data-theme="dark"] #btnCopyInfo,
   :root[data-theme="dark"] .preview-head h2::before{color:#14140F}
   :root[data-theme="dark"] .chip.s-huy{color:#7A1F5C}
   /* Những chỗ đang dùng nền đen thì đổi cho hợp nền tối */
   :root[data-theme="dark"] .tabs button.on{background:var(--c-lime);border-color:var(--c-lime);color:#14140F}
   :root[data-theme="dark"] .chip.s-xong{background:#F2F2E8;color:#14140F}
   :root[data-theme="dark"] .toast{background:var(--c-lime);color:#14140F}
-  :root[data-theme="dark"] .layout > .panel:not(.form-panel){background:#000;border-color:var(--line)}
+  :root[data-theme="dark"] .layout > .preview-panel{background:#000;border-color:var(--line)}
   :root[data-theme="dark"] .demo{color:#F1DC94;border-color:#5A4B1C}
   :root[data-theme="dark"] .errbar{border-color:#6B2620}
   :root[data-theme="dark"] fieldset.internal legend{color:#14140F}
@@ -406,7 +440,9 @@
   @media print{
     @page{size:A4;margin:8mm}
     body{background:#fff}
-    .topbar,.demo,.form-panel,.preview-head,.toast,#viewList,#viewSettings{display:none!important}
+    .topbar,.demo,.form-panel,.preview-head,.toast,#viewList,#viewSettings,.mtabs,.splitter,.actionbar{display:none!important}
+    .layout > .preview-panel{display:block!important;max-height:none!important;overflow:visible!important}
+    .sizer{width:auto!important}
     .view{padding:0}.layout{display:block}
     .panel{border:none;padding:0}
     .sizer{height:auto!important;overflow:visible}
@@ -488,7 +524,8 @@ document.addEventListener("DOMContentLoaded",paintThemeBtn);
 
 <!-- ================== TẠO / SỬA BOOKING ================== -->
 <div class="view on" id="viewEdit">
-  <div class="layout">
+  <div class="mtabs" id="mtabs"><button type="button" data-m="form" class="on">✏️ Điền thông tin</button><button type="button" data-m="preview">👁️ Xem phiếu</button></div>
+  <div class="layout m-form" id="layout">
     <div class="panel form-panel">
       <fieldset>
         <legend>1. Booking</legend>
@@ -603,13 +640,15 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
         <button class="primary" id="btnSave">💾 Lưu</button>
         <button id="btnPdf">⬇️ PDF / In</button>
         <button id="btnPng">🖼️ Tải ảnh</button>
+        <button id="btnCopyInfo">📋 Copy thông tin</button>
         <button id="btnInvoice">🧾 Xuất hoá đơn</button>
         <button id="btnNew">➕ Booking mới</button>
         <button id="btnDelete" class="danger" style="display:none">🗑️ Xóa booking</button>
       </div>
     </div>
 
-    <div class="panel">
+    <div class="splitter" id="splitter" title="Kéo để đổi độ rộng · bấm đúp để về mặc định"></div>
+    <div class="panel preview-panel">
       <div class="preview-head"><h2>Xem trước phiếu gửi khách</h2></div>
       <div class="sizer" id="sizer">
         <div id="voucher">
@@ -740,7 +779,7 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
       <button type="button" class="rp-x" id="invClose" aria-label="Đóng">✕</button>
     </div>
     <img class="inv-img" id="invImg" alt="Hoá đơn">
-    <div class="inv-hint">Bấm <b>📋 Copy ảnh</b> rồi dán (⌘ + V) vào Zalo / Messenger. Trên điện thoại: giữ ngón tay lên ảnh → Lưu ảnh.</div>
+    <div class="inv-hint" id="invHint"></div>
     <div class="rp-actions">
       <button type="button" class="primary" id="invCopy">📋 Copy ảnh</button>
       <button type="button" id="invSave">⬇️ Lưu ảnh</button>
@@ -789,7 +828,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-13 · web 12';
+const PAGE_VERSION = '2026-12-13 · web 13';
 const NEED_SERVER = 11;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -1278,9 +1317,11 @@ function render(){
 function fit(){
   const v = el('voucher'), w = el('sizer').clientWidth;
   if (!w) return;
-  const s = Math.min(1, w / 794);
+  el('sizer').style.width = '';
+  const s = Math.min(1.2, el('sizer').clientWidth / 794);
   v.style.transform = ('scale(' + (s) + ')');
   el('sizer').style.height = (v.offsetHeight * s) + 'px';
+  el('sizer').style.width = Math.floor(794 * s) + 'px';
 }
 
 /* ================= LƯU / XUẤT ================= */
@@ -1314,19 +1355,56 @@ el('btnPng').onclick = async () => {
   try { await saveBooking(true); } catch(e){ return; }
   toast('Đang tạo ảnh...', 15000);
   try { await loadHtml2canvas(); } catch(e){ toast('❌ ' + e.message + '. Hãy dùng nút PDF / In.', 6000); return; }
+  // điện thoại đang ở tab "Điền thông tin" thì phiếu bị ẩn → chuyển sang "Xem phiếu" để chụp được
+  if (el('voucher').offsetWidth === 0){ setMobileTab('preview'); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
   const v = el('voucher'), old = v.style.transform;
   v.style.transform = 'none';
   try{
     const c = await html2canvas(v, { scale:2, backgroundColor:'#F5F5EB', useCORS:true });
-    const a = document.createElement('a'); a.download = fileName() + '.png'; a.href = c.toDataURL('image/png');
-    document.body.appendChild(a); a.click(); a.remove();
-    toast('✅ Đã tải ảnh phiếu');
+    if (IS_PHONE()){
+      INV_BLOB = await new Promise(r => c.toBlob(r, 'image/png'));
+      INV_NAME = fileName() + '.png';
+      if (!INV_BLOB) throw new Error('ảnh trống');
+      showImgModal('Phiếu gửi khách');
+      toast('✅ Ảnh phiếu đã sẵn sàng');
+    } else {
+      const a = document.createElement('a'); a.download = fileName() + '.png'; a.href = c.toDataURL('image/png');
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('✅ Đã tải ảnh phiếu');
+    }
   } catch(e){ toast('❌ Không tạo được ảnh: ' + e.message, 5000); }
   finally { v.style.transform = old; fit(); }
 };
+/* Đoạn chữ gửi khách sạn / khách qua Zalo. Số 1 chữ số thêm 0 phía trước (01 đêm, 04 người lớn). */
+function bookingText(){
+  const p2 = v => String(Number(v) || 0).padStart(2, '0');
+  const ad = Number(el('adults').value) || 0, ch = Number(el('children').value) || 0, ages = el('childAges').value.trim();
+  const guests = [ad ? p2(ad) + ' người lớn' : '', ch ? p2(ch) + ' trẻ em' + (ages ? ' (' + ages + ' tuổi)' : '') : ''].filter(Boolean).join(', ') || '—';
+  const n = nights(), rooms = Number(el('rooms').value) || 1;
+  return 'Tên khách sạn: ' + (el('hotel').value.trim() || '—') + '\n\n' +
+    'Tên khách nhận phòng: ' + (el('custName').value.trim() || '—') + '\n\n' +
+    'Chi tiết đặt phòng như sau:\n' +
+    'Nhận phòng: ' + (fmtDate(el('checkIn').value) || '—') + '\n' +
+    'Trả phòng: ' + (fmtDate(el('checkOut').value) || '—') + ' (' + p2(n) + ' đêm)\n' +
+    'Số lượng khách: ' + guests + '\n\n' +
+    'Loại phòng: ' + p2(rooms) + ' ' + (el('roomType').value.trim() || 'phòng');
+}
+async function copyText(s){
+  try { await navigator.clipboard.writeText(s); return true; }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, s.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch(_){}
+    ta.remove(); return ok;
+  }
+}
+el('btnCopyInfo').onclick = async () => {
+  if (await copyText(bookingText())) toast('✅ Đã copy thông tin đặt phòng. Dán vào Zalo / Messenger');
+  else toast('⚠️ Trình duyệt không cho copy', 4000);
+};
 el('btnNew').onclick = () => {
   if (dirty && !confirm('Booking hiện tại chưa lưu. Bỏ qua và tạo booking mới?')) return;
-  newBooking(); window.scrollTo(0,0); el('custName').focus();
+  newBooking(); setMobileTab('form'); el('custName').focus();
 };
 
 el('btnDelete').onclick = async () => {
@@ -1370,7 +1448,47 @@ el('custName').addEventListener('input', () => autoFill('custName', CUST_PHONE, 
 document.querySelectorAll('.money').forEach(el => el.addEventListener('blur', () => { el.value = fmtMoney(money(el.value)); render(); }));
 el('policyPreset').addEventListener('change', () => { if (el('policyPreset').value) el('policy').value = el('policyPreset').value; render(); });
 
-window.addEventListener('resize', fit);
+window.addEventListener('resize', () => { applyFormW(); fit(); });
+
+/* ===== Thanh kéo (máy tính) ===== */
+const FORMW_KEY = 'mn-formw';
+function applyFormW(px){
+  const lay = el('layout'), W = lay.clientWidth;
+  if (px == null){ px = Number(localStorage.getItem(FORMW_KEY)) || 440; }
+  px = Math.round(Math.max(340, Math.min(px, W - 14 - 380)));
+  lay.style.setProperty('--formw', px + 'px');
+  return px;
+}
+(function(){
+  const sp = el('splitter'); let startX = 0, startW = 0, raf = 0;
+  sp.addEventListener('pointerdown', e => {
+    startX = e.clientX; startW = document.querySelector('.form-panel').getBoundingClientRect().width;
+    sp.setPointerCapture(e.pointerId); sp.classList.add('drag'); document.body.classList.add('dragging');
+  });
+  sp.addEventListener('pointermove', e => {
+    if (!sp.classList.contains('drag')) return;
+    const w = startW + e.clientX - startX;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { applyFormW(w); fit(); });
+  });
+  const end = () => {
+    if (!sp.classList.contains('drag')) return;
+    sp.classList.remove('drag'); document.body.classList.remove('dragging');
+    try { localStorage.setItem(FORMW_KEY, Math.round(document.querySelector('.form-panel').getBoundingClientRect().width)); } catch(e){}
+  };
+  sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
+  sp.addEventListener('dblclick', () => { try { localStorage.removeItem(FORMW_KEY); } catch(e){} applyFormW(440); fit(); });
+  applyFormW();
+})();
+
+/* ===== Điện thoại: chuyển Điền thông tin / Xem phiếu ===== */
+function setMobileTab(m){
+  el('layout').classList.toggle('m-form', m === 'form');
+  el('layout').classList.toggle('m-preview', m === 'preview');
+  el('mtabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  window.scrollTo(0, 0);
+  if (m === 'preview') requestAnimationFrame(fit);
+}
+el('mtabs').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) setMobileTab(b.dataset.m); });
 window.addEventListener('beforeunload', e => { if (dirty){ e.preventDefault(); e.returnValue=''; } });
 
 /* ================= TAB ================= */
@@ -1575,7 +1693,7 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
 el('rpEdit').onclick = () => {
   const b = BOOKINGS.find(x => x.id === RP_ID); if (!b) return;
   if (dirty && el('id').value !== b.id && !confirm('Booking đang sửa chưa lưu. Bỏ qua?')) return;
-  closeReport(); showTab('viewEdit'); fillForm(b); window.scrollTo(0,0);
+  closeReport(); showTab('viewEdit'); fillForm(b); setMobileTab('form');
 };
 el('rpPrint').onclick = () => {
   const old = document.title; document.title = 'BaoCao_' + RP_ID;
@@ -1668,6 +1786,20 @@ function drawStamp(canvas, sub){
   g.drawImage(s, -s.width / 2, -s.height / 2); g.restore();
 }
 let INV_BLOB = null, INV_NAME = '';
+/* Điện thoại / máy tính bảng: màn hình cảm ứng hoặc hẹp. */
+const IS_PHONE = () => matchMedia('(pointer:coarse)').matches || innerWidth <= 760;
+const CAN_SHARE_FILE = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'])], 'a.png', { type: 'image/png' })] })); } catch(e){ return false; } };
+function showImgModal(title){
+  const old = el('invImg').src; if (old && old.startsWith('blob:')) URL.revokeObjectURL(old);
+  el('invImg').src = URL.createObjectURL(INV_BLOB);
+  el('invTitle').textContent = title;
+  const phone = IS_PHONE(), share = phone && CAN_SHARE_FILE();
+  el('invSave').textContent = share ? '📲 Lưu vào album / Gửi' : '⬇️ Lưu ảnh';
+  el('invHint').innerHTML = share
+    ? 'Bấm <b>📲 Lưu vào album</b> → chọn <b>Lưu hình ảnh</b> (iPhone) hoặc <b>Lưu vào thư viện</b> (Android). Có thể chọn luôn Zalo / Messenger để gửi khách.'
+    : (phone ? 'Giữ ngón tay lên ảnh → <b>Lưu vào Ảnh</b>.' : 'Bấm <b>📋 Copy ảnh</b> rồi dán (⌘ + V) vào Zalo / Messenger, hoặc <b>⬇️ Lưu ảnh</b> về máy.');
+  el('invModal').style.display = 'flex'; document.body.classList.add('rp-open');
+}
 async function exportInvoice(b){
   if (!b) return;
   const total = Number(b.total) || 0, paid = Number(b.paid) || 0;
@@ -1684,9 +1816,7 @@ async function exportInvoice(b){
     drawStamp(canvas, co + ' · ' + dd);
     INV_BLOB = await new Promise(r => canvas.toBlob(r, 'image/png'));
     INV_NAME = 'HoaDon_' + b.id + (b.custName ? '_' + b.custName.trim().replace(/\s+/g,'_') : '') + '.png';
-    el('invImg').src = URL.createObjectURL(INV_BLOB);
-    el('invTitle').textContent = 'Hoá đơn HD-' + b.id;
-    el('invModal').style.display = 'flex'; document.body.classList.add('rp-open');
+    showImgModal('Hoá đơn HD-' + b.id);
     toast('✅ Hoá đơn đã sẵn sàng');
   } catch(e){ toast('❌ Không tạo được hoá đơn: ' + (e.message || e), 6000); }
   finally { stage.innerHTML = ''; }
@@ -1694,10 +1824,14 @@ async function exportInvoice(b){
 function closeInvoice(){ el('invModal').style.display = 'none'; if (!RP_ID) document.body.classList.remove('rp-open'); }
 el('invClose').onclick = closeInvoice;
 el('invModal').addEventListener('click', e => { if (e.target === el('invModal')) closeInvoice(); });
-el('invSave').onclick = () => {
+el('invSave').onclick = async () => {
   if (!INV_BLOB) return;
+  if (IS_PHONE() && CAN_SHARE_FILE()){
+    try { await navigator.share({ files: [new File([INV_BLOB], INV_NAME, { type: 'image/png' })] }); return; }
+    catch(e){ if (e.name === 'AbortError') return; }
+  }
   const a = document.createElement('a'); a.download = INV_NAME; a.href = el('invImg').src;
-  document.body.appendChild(a); a.click(); a.remove(); toast('✅ Đã lưu ảnh hoá đơn');
+  document.body.appendChild(a); a.click(); a.remove(); toast('✅ Đã lưu ảnh');
 };
 el('invCopy').onclick = async () => {
   if (!INV_BLOB) return;
