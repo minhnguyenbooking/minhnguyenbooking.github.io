@@ -228,7 +228,7 @@
   /* Nút phụ có màu */
   #btnPdf{background:var(--c-cyan);border-color:var(--c-cyan)}
   #btnPng{background:var(--c-purple);border-color:var(--c-purple)}
-  #btnCopyInfo{background:var(--c-pink);border-color:var(--c-pink);color:#14140F}
+  #rpCopyInfo,#btnCopyInfo{background:var(--c-pink);border-color:var(--c-pink);color:#14140F}
   #btnPdf:hover,#btnPng:hover,#btnCopyInfo:hover{filter:brightness(.95)}
   #btnAuto{background:var(--c-yellow-soft);border-color:var(--c-yellow)}
 
@@ -253,7 +253,7 @@
   :root[data-theme="dark"] legend,
   :root[data-theme="dark"] .stat, :root[data-theme="dark"] .stat .k,
   :root[data-theme="dark"] .chip,
-  :root[data-theme="dark"] button.primary, :root[data-theme="dark"] #btnPdf, :root[data-theme="dark"] #btnPng, :root[data-theme="dark"] #btnCopyInfo,
+  :root[data-theme="dark"] button.primary, :root[data-theme="dark"] #btnPdf, :root[data-theme="dark"] #btnPng, :root[data-theme="dark"] #btnCopyInfo, :root[data-theme="dark"] #rpCopyInfo,
   :root[data-theme="dark"] .preview-head h2::before{color:#14140F}
   :root[data-theme="dark"] .chip.s-huy{color:#7A1F5C}
   /* Những chỗ đang dùng nền đen thì đổi cho hợp nền tối */
@@ -797,6 +797,7 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
     <div id="rpBody"></div>
     <div class="rp-actions">
       <button type="button" class="primary" id="rpEdit">✏️ Mở biểu mẫu (sửa / in phiếu khách)</button>
+      <button type="button" id="rpCopyInfo">📋 Copy thông tin</button>
       <button type="button" id="rpInvoice">🧾 Xuất hoá đơn</button>
       <button type="button" id="rpPrint">🖨️ In báo cáo</button>
     </div>
@@ -828,7 +829,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-13 · web 13';
+const PAGE_VERSION = '2026-12-14 · web 14';
 const NEED_SERVER = 11;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -1376,18 +1377,21 @@ el('btnPng').onclick = async () => {
   finally { v.style.transform = old; fit(); }
 };
 /* Đoạn chữ gửi khách sạn / khách qua Zalo. Số 1 chữ số thêm 0 phía trước (01 đêm, 04 người lớn). */
-function bookingText(){
+/* b: booking đã lưu (khung chi tiết); bỏ trống = lấy từ biểu mẫu đang mở. */
+function bookingText(b){
+  if (!b){ b = { hotel: el('hotel').value, custName: el('custName').value, checkIn: el('checkIn').value, checkOut: el('checkOut').value,
+    nights: nights(), rooms: el('rooms').value, roomType: el('roomType').value, adults: el('adults').value, children: el('children').value, childAges: el('childAges').value }; }
   const p2 = v => String(Number(v) || 0).padStart(2, '0');
-  const ad = Number(el('adults').value) || 0, ch = Number(el('children').value) || 0, ages = el('childAges').value.trim();
+  const ad = Number(b.adults) || 0, ch = Number(b.children) || 0, ages = String(b.childAges || '').trim();
   const guests = [ad ? p2(ad) + ' người lớn' : '', ch ? p2(ch) + ' trẻ em' + (ages ? ' (' + ages + ' tuổi)' : '') : ''].filter(Boolean).join(', ') || '—';
-  const n = nights(), rooms = Number(el('rooms').value) || 1;
-  return 'Tên khách sạn: ' + (el('hotel').value.trim() || '—') + '\n\n' +
-    'Tên khách nhận phòng: ' + (el('custName').value.trim() || '—') + '\n\n' +
+  const n = Number(b.nights) || 0, rooms = Number(b.rooms) || 1;
+  return 'Tên khách sạn: ' + (String(b.hotel || '').trim() || '—') + '\n\n' +
+    'Tên khách nhận phòng: ' + (String(b.custName || '').trim() || '—') + '\n\n' +
     'Chi tiết đặt phòng như sau:\n' +
-    'Nhận phòng: ' + (fmtDate(el('checkIn').value) || '—') + '\n' +
-    'Trả phòng: ' + (fmtDate(el('checkOut').value) || '—') + ' (' + p2(n) + ' đêm)\n' +
+    'Nhận phòng: ' + (fmtDate(b.checkIn) || '—') + '\n' +
+    'Trả phòng: ' + (fmtDate(b.checkOut) || '—') + ' (' + p2(n) + ' đêm)\n' +
     'Số lượng khách: ' + guests + '\n\n' +
-    'Loại phòng: ' + p2(rooms) + ' ' + (el('roomType').value.trim() || 'phòng');
+    'Loại phòng: ' + p2(rooms) + ' ' + (String(b.roomType || '').trim() || 'phòng');
 }
 async function copyText(s){
   try { await navigator.clipboard.writeText(s); return true; }
@@ -1837,6 +1841,11 @@ el('invCopy').onclick = async () => {
   if (!INV_BLOB) return;
   try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': INV_BLOB })]); toast('✅ Đã copy ảnh. Dán (⌘ + V) vào Zalo / Messenger'); }
   catch(e){ toast('⚠️ Trình duyệt không cho copy ảnh. Bấm "Lưu ảnh" hoặc giữ ngón tay lên ảnh → Lưu.', 6000); }
+};
+el('rpCopyInfo').onclick = async () => {
+  const b = BOOKINGS.find(x => x.id === RP_ID); if (!b) return;
+  if (await copyText(bookingText(b))) toast('✅ Đã copy thông tin đặt phòng. Dán vào Zalo / Messenger');
+  else toast('⚠️ Trình duyệt không cho copy', 4000);
 };
 el('rpInvoice').onclick = () => exportInvoice(BOOKINGS.find(x => x.id === RP_ID));
 el('btnInvoice').onclick = async () => {
