@@ -165,6 +165,7 @@
   .card .id{font-size:12px;color:var(--subtle)}
   .card .name{font-weight:500;font-size:17px;letter-spacing:-.34px}
   .card .meta{font-size:13px;color:var(--muted);margin-top:4px}
+  .card .inote{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:10px;background:rgba(255,200,61,.14);border:1px dashed #E6B53A;color:var(--ink);font-size:13px;white-space:pre-line;max-width:100%}
   .card .money{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}
   .card .money b{font-weight:500}
 
@@ -433,6 +434,7 @@
   .vc-policy p{margin:4px 0 0;font-size:15px;font-weight:600;white-space:pre-line}
   .vc-pnote{margin-top:10px;padding-top:10px;border-top:1px solid #3A3A33;font-size:13px;line-height:1.6;color:#C8C8BC}
   .vc-pnote b{color:#BEFF50;font-weight:600}
+  #vNote{white-space:pre-line}
   .vc-foot{margin-top:16px;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#6E6E64}
   .vc-foot b{color:#14140F;font-weight:600}
   .vc-note{margin-top:10px;font-size:11px;color:#6E6E64;white-space:pre-line}
@@ -626,14 +628,14 @@ document.addEventListener("DOMContentLoaded",paintThemeBtn);
         <textarea id="includes" rows="4">Ăn sáng
 Nước suối, trà, cà phê trong phòng miễn phí
 Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
-        <label>Mẫu chính sách hủy</label>
-        <select id="policyPreset">
+        <select id="policyPreset" hidden>
           <option value="Áp dụng chương trình Khuyến Mãi: Booking không hoàn, không hủy, không thay đổi">Khuyến mãi – không hoàn, không hủy</option>
           <option value="Hủy miễn phí trước 3 ngày nhận phòng. Hủy trong vòng 3 ngày tính phí 100% đêm đầu tiên.">Hủy miễn phí trước 3 ngày</option>
           <option value="Hủy miễn phí trước 7 ngày nhận phòng. Hủy trong vòng 7 ngày tính phí 100% tổng tiền phòng.">Hủy miễn phí trước 7 ngày</option>
           <option value="">Khác (tự nhập)</option>
         </select>
-        <label>Nội dung chính sách hủy</label><textarea id="policy"></textarea>
+        <label>Chính sách huỷ hoặc thay đổi</label><textarea id="policy" rows="3"></textarea>
+        <label>Lưu ý (in trên phiếu, mỗi dòng 1 ý)</label><textarea id="note" rows="3"></textarea>
       </fieldset>
 
       <div class="actionbar btns">
@@ -700,7 +702,7 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
             </div>
             <div class="vc-box" id="vInclBox"><div class="k">Giá phòng bao gồm</div><ul class="vc-incl" id="vIncludes"></ul></div>
           </div>
-          <div class="vc-policy"><div class="k">Chính sách huỷ hoặc thay đổi</div><p id="vPolicy"></p><div class="vc-pnote"><b>Lưu ý:</b><br>- Áp dụng cho khách Quốc tịch Việt Nam<br>- Booking không lấy VAT - có lấy hóa đơn vui lòng báo trước khi thanh toán.</div></div>
+          <div class="vc-policy"><div class="k">Chính sách huỷ hoặc thay đổi</div><p id="vPolicy"></p><div class="vc-pnote" id="vNoteBox"><b>Lưu ý:</b><br><span id="vNote"></span></div></div>
           <div class="vc-foot"><span id="vEmail"></span><span>Cảm ơn quý khách đã tin tưởng <b id="vCompany"></b></span></div>
           <div class="vc-note" id="vFoot"></div>
         </div>
@@ -829,7 +831,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-14 · web 14';
+const PAGE_VERSION = '2026-12-14 · web 16';
 const NEED_SERVER = 11;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -964,9 +966,11 @@ function toast(msg, ms=2500){ const t=el('toast'); t.textContent=msg; t.style.di
 
 /* ================= DỮ LIỆU ================= */
 let SETTINGS = {}, LOGO = '', BOOKINGS = [];
-const FORM_FIELDS = ['id','bookedAt','status','custName','custPhone','hotel','address','checkIn','checkOut','nights','rooms','roomType','adults','children','childAges','unitPrice','extraBed','extraBedNote','childFee','childFeeNote','otherSvc','otherSvcNote','total','paid','due','supplier','costUnit','costExtraBed','costChildFee','costOther','cost','supplierPaid','profit','includes','policy','internalNote','nightPrices','nightCosts'];
+const FORM_FIELDS = ['id','bookedAt','status','custName','custPhone','hotel','address','checkIn','checkOut','nights','rooms','roomType','adults','children','childAges','unitPrice','extraBed','extraBedNote','childFee','childFeeNote','otherSvc','otherSvcNote','total','paid','due','supplier','costUnit','costExtraBed','costChildFee','costOther','cost','supplierPaid','profit','includes','policy','internalNote','nightPrices','nightCosts','note'];
 const MONEY_FIELDS = ['unitPrice','extraBed','childFee','otherSvc','total','paid','due','costUnit','costExtraBed','costChildFee','costOther','cost','profit'];
 const DEFAULTS = {};
+/* Lưu ý mặc định trên phiếu (lưu ở cột "note" — cột "Ghi chú (trên phiếu)" cũ). Booking để trống thì dùng mẫu này. */
+const NOTE_DEFAULT = '- Áp dụng cho khách Quốc tịch Việt Nam\n- Booking không lấy VAT - có lấy hóa đơn vui lòng báo trước khi thanh toán.';
 let totalManual = false, costManual = false, dirty = false;
 /* Booking đang mở (bản đầy đủ từ Sheets). Khi lưu, các ô đã bỏ khỏi biểu mẫu (email, nguồn khách...) giữ nguyên giá trị cũ. */
 let CURRENT = {};
@@ -991,6 +995,7 @@ function fillForm(b){
   });
   // booking cũ (trước bản 9) chưa có người lớn/trẻ em: để trống người lớn
   if (b.id && b.adults == null) el('adults').value = '';
+  if (!String(el('note').value).trim()) el('note').value = NOTE_DEFAULT;
   buildAges();
   el('npBox').innerHTML = ''; el('ncBox').innerHTML = ''; buildNightRows();
   const opt = [...el('policyPreset').options].find(o => o.value === el('policy').value);
@@ -1291,6 +1296,8 @@ function render(){
   el('vIncludes').innerHTML = lines.map(l => '<li>' + esc(l.replace(/^[✓✔\-•*]\s*/, '')) + '</li>').join('');
   el('vInclBox').style.visibility = lines.length ? '' : 'hidden';
   setText('vPolicy', el('policy').value);
+  setText('vNote', el('note').value.trim());
+  el('vNoteBox').style.display = el('note').value.trim() ? '' : 'none';
   setText('vFoot', SETTINGS.footer || '');
   el('vFoot').style.display = SETTINGS.footer ? '' : 'none';
 
@@ -1544,6 +1551,7 @@ function renderList(){
       '</div>' +
       '<div class="hotel">🏨 ' + esc(b.hotel || '—') + '</div>' +
       '<div class="meta">' + fmtDate(b.checkIn) + ' → ' + fmtDate(b.checkOut) + (b.custPhone ? ' · 📞 ' + esc(b.custPhone) : '') + '</div>' +
+      (String(b.internalNote || '').trim() ? '<div class="inote">🔒 ' + esc(String(b.internalNote).trim()) + '</div>' : '') +
       '<div class="mgrid">' +
         '<div class="mcol">' +
           '<div class="mline big"><span>Giá bán</span><b>' + fmtMoney(b.total) + '</b></div>' +
@@ -1749,7 +1757,7 @@ function invoiceHtml(b){
   const logo = LOGO ? '<img src="' + LOGO + '" alt="">' : '<div class="name">' + esc(company) + '</div>';
   const staff = [SETTINGS.staffName ? 'Phụ trách: ' + SETTINGS.staffName : '', SETTINGS.staffPhone].filter(Boolean).join(' · ');
   return '<div class="iv"><div class="iv-sheet">' +
-    '<div class="iv-head"><div class="iv-logo">' + logo + '</div><div class="iv-title"><h1>HOÁ ĐƠN</h1><div class="iv-no">Số: HD-' + esc(b.id) + '</div><div class="iv-date">Ngày xuất: ' + dd + '</div></div></div>' +
+    '<div class="iv-head"><div class="iv-logo">' + logo + '</div><div class="iv-title"><h1>HOÁ ĐƠN</h1><div class="iv-date">Ngày xuất: ' + dd + '</div></div></div>' +
     '<div class="iv-parties">' +
       '<div class="iv-party"><span class="k">Bên cung cấp dịch vụ</span><b>' + esc(company) + '</b><div>' + esc(staff) + (SETTINGS.staffEmail ? '<br>' + esc(SETTINGS.staffEmail) : '') + '</div></div>' +
       '<div class="iv-party"><span class="k">Khách hàng</span><b>' + esc(b.custName || '—') + '</b><div>Điện thoại: ' + esc(b.custPhone || '—') + '<br>Booking ID: <b style="display:inline;font-size:13px">' + esc(b.id) + '</b></div></div>' +
@@ -1757,7 +1765,6 @@ function invoiceHtml(b){
     '<div class="iv-stay"><div class="h"><span class="k">Khách sạn</span><b>' + esc(b.hotel || '—') + '</b></div><div class="iv-dates">' + esc(fmtDate(b.checkIn)) + ' <span class="iv-pill">' + nightsN + ' đêm</span> ' + esc(fmtDate(b.checkOut)) + '</div></div>' +
     '<table><tr><th>Nội dung</th><th class="n">SL</th><th class="r">Đơn giá</th><th class="r">Thành tiền</th></tr>' + rows + '</table>' +
     '<div class="iv-bottom"><div>' +
-      (SETTINGS.bankAccount ? '<div class="iv-note"><span class="k">Thanh toán chuyển khoản</span><br>Ngân hàng <b>' + esc(SETTINGS.bankCode) + '</b> · STK <b>' + esc(SETTINGS.bankAccount) + '</b><br>Chủ tài khoản <b>' + esc(SETTINGS.bankHolder) + '</b><br>Nội dung: <b>' + esc(b.id) + '</b></div>' : '') +
       '<div class="iv-words">Bằng chữ: ' + soThanhChu(total) + '</div></div>' +
       '<div class="iv-sum"><div class="row"><span>Cộng tiền dịch vụ</span><b>' + fmtMoney(total) + '</b></div>' +
       '<div class="iv-total"><span>Tổng cộng</span><b>' + fmtMoney(total) + ' đ</b></div>' +
@@ -1786,7 +1793,7 @@ function drawStamp(canvas, sub){
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 2600; i++){ c.globalAlpha = .25 + rnd() * .75; c.beginPath(); c.arc(rnd()*s.width, rnd()*s.height, (.4 + rnd()*1.6) * scale, 0, 7); c.fill(); }
   const g = canvas.getContext('2d');
-  g.save(); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = .86; g.translate(W / 2, canvas.height * .52); g.rotate(-16 * Math.PI / 180);
+  g.save(); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = .5; g.translate(W / 2, canvas.height * .52); g.rotate(-16 * Math.PI / 180);
   g.drawImage(s, -s.width / 2, -s.height / 2); g.restore();
 }
 let INV_BLOB = null, INV_NAME = '';
