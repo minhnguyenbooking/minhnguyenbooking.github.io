@@ -441,10 +441,105 @@
   .vc-foot b{color:#14140F;font-weight:600}
   .vc-note{margin-top:10px;font-size:11px;color:#6E6E64;white-space:pre-line}
 
+
+  /* ===== TAB BÁO CÁO (web 19) ===== */
+  :root{--ch-cost:#D2D2C8;--ch-profit:#6FA81A;--ch-line:#7A3FE0}
+  :root[data-theme="dark"]{--ch-cost:#5C5C52;--ch-profit:#BEFF50;--ch-line:#C8A0FF}
+  .r-filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .r-seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px;gap:2px}
+  .r-seg button{border:none;background:transparent;border-radius:var(--r-pill);padding:7px 15px;color:var(--muted)}
+  .r-seg button.on{background:var(--ink);color:var(--bg);font-weight:500}
+  .r-nav{display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px}
+  .r-nav button{border:none;background:transparent;border-radius:var(--r-pill);padding:6px 12px}
+  .r-nav button:hover{background:var(--bg)}
+  .r-nav b{font-weight:500;min-width:150px;text-align:center}
+  #rBasis{width:auto;border-radius:var(--r-pill);padding:9px 14px}
+  .r-cmp{color:var(--muted);font-size:13px}
+  .r-sp{flex:1}
+  .r-xl{background:var(--c-lime)!important;color:#14140F!important;border-color:var(--c-lime)!important;font-weight:500}
+  .r-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px}
+  .r-kpi{border-radius:20px;padding:14px 16px;color:#14140F;min-width:0}
+  .r-kpi .k{font-size:13px;opacity:.8}
+  .r-kpi .v{font-size:24px;font-weight:500;letter-spacing:-.6px;line-height:1.15;margin-top:6px;overflow-wrap:anywhere}
+  .r-kpi .d{font-size:12px;margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .r-kpi .chg{background:rgba(20,20,15,.12);padding:2px 8px;border-radius:var(--r-pill);font-weight:600;white-space:nowrap}
+  .r-kpi:nth-child(1){background:var(--c-cyan)}.r-kpi:nth-child(2){background:var(--c-purple)}.r-kpi:nth-child(3){background:var(--c-lime)}
+  .r-kpi:nth-child(4){background:var(--c-yellow)}.r-kpi:nth-child(5){background:var(--c-orange)}.r-kpi:nth-child(6){background:var(--c-pink)}
+  .r-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:start}
+  .r-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 20px;min-width:0}
+  .r-card h3{margin:0 0 4px;font-size:16px;font-weight:500}
+  .r-card .sub{color:var(--muted);font-size:12px;margin-bottom:12px}
+  .r-c4{grid-column:span 4}.r-c5{grid-column:span 5}.r-c7{grid-column:span 7}.r-c12{grid-column:span 12}
+  .r-tag{display:inline-block;font-size:11px;padding:2px 10px;border-radius:var(--r-pill);color:#14140F;font-weight:600;margin-left:6px;vertical-align:middle}
+  .r-review{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+  .r-score{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;text-align:center;position:relative}
+  .r-score::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--panel)}
+  .r-score div{position:relative;z-index:1}
+  .r-score b{display:block;font-size:32px;font-weight:600;line-height:1}
+  .r-score span{font-size:11px;color:var(--muted)}
+  .r-notes{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0;padding:0;list-style:none}
+  .r-notes li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:var(--panel-soft);font-size:13px}
+  .r-notes b{font-weight:600}
+  .r-i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#14140F}
+  .r-i.good{background:#7BE38B}.r-i.warn{background:#FFBE00}.r-i.bad{background:#FF6B5F}.r-i.tip{background:var(--c-cyan)}
+  .r-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .r-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .r-chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .r-chart .ax{fill:var(--subtle);font-size:11px}
+  .r-chart .gl{stroke:var(--line);stroke-width:1}
+  .r-chart .lb{fill:var(--ink);font-size:11px;font-weight:500}
+  .r-chart [data-tip]{cursor:default}
+  .r-chart [data-tip]:hover .m{filter:brightness(1.1)}
+  .r-empty{color:var(--muted);font-size:13px;padding:30px 0;text-align:center}
+  #rTip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.5;display:none;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  #rTip b{font-weight:600}
+  .r-rank{display:grid;gap:10px}
+  .r-rk{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center}
+  .r-rk .n{color:var(--subtle);font-size:12px}
+  .r-rk .nm{font-size:13px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+  .r-rk .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .r-rk .nm em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap}
+  .r-rk .tr{height:8px;background:var(--panel-soft);border-radius:4px;overflow:hidden}
+  .r-rk .fl{height:100%;border-radius:4px}
+  .r-rk .val{font-size:13px;font-weight:500;text-align:right;min-width:84px}
+  .r-tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .r-tbl th{color:var(--muted);font-weight:500;font-size:12px;text-align:right;padding:7px 5px;border-bottom:1px solid var(--line)}
+  .r-tbl th:first-child,.r-tbl td:first-child{text-align:left}
+  .r-tbl td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right}
+  .r-tbl td.red{color:var(--bad);font-weight:500}
+  :root[data-theme="dark"] .r-tbl td.red{color:#FF8A80}
+  .r-heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:4px}
+  .r-heat div{border-radius:10px;padding:10px 4px;text-align:center}
+  .r-heat small{display:block;font-size:11px;opacity:.75}
+  .r-heat b{font-size:16px;font-weight:600}
+  .r-alerts{display:grid;gap:8px}
+  .r-al{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--panel-soft);cursor:pointer;font-size:13px}
+  .r-al:hover{outline:1px solid var(--line)}
+  .r-al b{font-weight:600}
+  .r-al .when{font-size:12px;color:var(--muted);white-space:nowrap}
+  .r-chip{font-size:11px;padding:3px 10px;border-radius:var(--r-pill);font-weight:600;color:#14140F;white-space:nowrap}
+  /* Khung xuất Excel */
+  #xlModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  #xlModal .md{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px 24px}
+  #xlModal h2{margin:0 0 4px;font-size:20px;font-weight:500}
+  #xlModal .sub{color:var(--muted);font-size:13px;margin-bottom:6px}
+  #xlModal .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .xl-chk{display:grid;gap:8px}
+  .xl-chk label{display:flex;gap:10px;align-items:flex-start;background:var(--panel-soft);border-radius:14px;padding:10px 12px;margin:0;cursor:pointer;color:var(--ink);font-size:14px}
+  .xl-chk input{width:18px;height:18px;margin:2px 0 0;accent-color:#6FA81A;flex:0 0 auto}
+  .xl-chk small{display:block;color:var(--muted);font-size:12px}
+  #xlModal .fn{font-size:12px;color:var(--muted);margin-top:12px}
+  #xlModal .fn b{color:var(--ink);font-weight:500}
+  #xlModal .act{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+  @media (max-width:1100px){.r-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.r-c4,.r-c5,.r-c7{grid-column:span 6}.r-notes{grid-template-columns:1fr}}
+  @media (max-width:700px){.r-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.r-kpi .v{font-size:20px}.r-c4,.r-c5,.r-c7{grid-column:span 12}
+    .r-review{grid-template-columns:1fr;justify-items:center}.r-review .r-notes{width:100%}.r-nav b{min-width:120px}.r-sp{display:none}
+    .r-filters > *{flex:1 1 auto}.r-seg button{flex:1}#xlModal .row2{grid-template-columns:1fr}}
+
   @media print{
     @page{size:A4;margin:8mm}
     body{background:#fff}
-    .topbar,.demo,.form-panel,.preview-head,.toast,#viewList,#viewSettings,.mtabs,.splitter,.actionbar{display:none!important}
+    .topbar,.demo,.form-panel,.preview-head,.toast,#viewList,#viewReport,#viewSettings,#rTip,#xlModal,.mtabs,.splitter,.actionbar{display:none!important}
     .layout > .preview-panel{display:block!important;max-height:none!important;overflow:visible!important}
     .sizer{width:auto!important}
     .view{padding:0}.layout{display:block}
@@ -520,6 +615,7 @@ document.addEventListener("DOMContentLoaded",paintThemeBtn);
   <div class="tabs">
     <button data-tab="viewEdit" class="on">➕ Booking</button>
     <button data-tab="viewList">📋 Danh sách</button>
+    <button data-tab="viewReport">📊 Báo cáo</button>
     <button data-tab="viewSettings">⚙️ Cài đặt</button>
   </div>
 </div>
@@ -725,6 +821,41 @@ Sử dụng hồ bơi, wifi trong khách sạn miễn phí</textarea>
   <div class="cards" id="cards"></div>
 </div>
 
+<!-- ================== BÁO CÁO (web 19) ================== -->
+<div class="view" id="viewReport">
+  <div class="r-filters">
+    <div class="r-seg" id="rUnit"><button data-u="week">Tuần</button><button data-u="month" class="on">Tháng</button><button data-u="quarter">Quý</button><button data-u="year">Năm</button></div>
+    <div class="r-nav"><button type="button" id="rPrev" title="Kỳ trước">◀</button><b id="rLabel"></b><button type="button" id="rNext" title="Kỳ sau">▶</button></div>
+    <select id="rBasis" title="Booking được tính vào kỳ theo ngày nào"><option value="in">Tính theo ngày nhận phòng</option><option value="booked">Tính theo ngày đặt</option></select>
+    <span class="r-cmp" id="rCmp"></span>
+    <span class="r-sp"></span>
+    <button type="button" id="rPng">🖼️ Lưu ảnh</button>
+    <button type="button" id="rXlsx" class="r-xl">📥 Xuất Excel</button>
+  </div>
+  <div id="rBody"></div>
+</div>
+<div id="rTip"></div>
+
+<div id="xlModal"><div class="md">
+  <h2>📥 Xuất dữ liệu ra Excel</h2>
+  <div class="sub">Tạo file .xlsx lưu về máy — mở bằng Excel, Numbers hoặc Google Sheets. File tạo ngay trên máy bạn, không gửi đi đâu.</div>
+  <div class="row2">
+    <div><label>Xuất theo</label><select id="xlUnit"><option value="week">Tuần</option><option value="month">Tháng</option><option value="quarter">Quý</option><option value="year">Năm</option></select></div>
+    <div><label>Chọn kỳ</label><select id="xlPeriod"></select></div>
+  </div>
+  <label>Tính theo ngày</label><select id="xlBasis"><option value="in">Ngày nhận phòng</option><option value="booked">Ngày đặt</option></select>
+  <label>Trong file gồm các trang (bấm để bỏ chọn)</label>
+  <div class="xl-chk">
+    <label><input type="checkbox" id="xlS1" checked><span>Tổng hợp<small>Các số chính, so với kỳ trước, nhận xét</small></span></label>
+    <label><input type="checkbox" id="xlS2" checked><span>Danh sách booking<small>Mỗi booking 1 dòng: khách, SĐT, KS, ngày, giá bán, đã thu, NCC, giá mua, cọc NCC, lãi…</small></span></label>
+    <label><input type="checkbox" id="xlS3" checked><span>Theo khách sạn &amp; nhà cung cấp<small>Số booking, doanh thu, giá mua, lãi, tỷ suất lãi, còn nợ NCC</small></span></label>
+    <label><input type="checkbox" id="xlS4" checked><span>Công nợ<small>Khách còn nợ + booking chưa tất toán nhà cung cấp</small></span></label>
+    <label><input type="checkbox" id="xlCancel"><span>Gồm cả booking đã huỷ<small>Chỉ thêm vào trang Danh sách, không cộng vào doanh thu / lãi</small></span></label>
+  </div>
+  <div class="fn" id="xlInfo"></div>
+  <div class="act"><button type="button" id="xlCancelBtn">Huỷ</button><button type="button" id="xlGo" class="r-xl">⬇️ Tải file Excel</button></div>
+</div></div>
+
 <!-- ================== CÀI ĐẶT ================== -->
 <div class="view" id="viewSettings">
   <div class="panel settings">
@@ -834,7 +965,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-20 · web 18';
+const PAGE_VERSION = '2026-12-20 · web 19';
 const NEED_SERVER = 12;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -1516,6 +1647,7 @@ function showTab(id){
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === id));
   if (id === 'viewEdit') fit();
   if (id === 'viewList') renderList();
+  if (id === 'viewReport') renderReport();
   if (id === 'viewSettings') fillSettings();
   window.scrollTo(0,0);
 }
@@ -1951,6 +2083,446 @@ el('btnLogout').onclick = () => {
   setPw(''); location.reload();
 };
 if (IS_DEMO || getPw()) startApp(); else showLogin('');
+
+/* ================= BÁO CÁO (web 19) =================
+   Mọi số lấy từ BOOKINGS đã tải về (không gọi máy chủ). Booking "Đã hủy" không tính.
+   Kỳ: tuần (bắt đầu Thứ 2) / tháng / quý / năm. Tính theo ngày nhận phòng hoặc ngày đặt. */
+const RP = { unit: 'month', anchor: new Date(), basis: 'in' };
+/* Màu biểu đồ đọc từ giao diện Sáng/Tối hiện tại và ghi thẳng vào hình (để Lưu ảnh vẫn giữ màu) */
+let C = {};
+function chartColors(){
+  const cs = getComputedStyle(document.documentElement), g = k => cs.getPropertyValue(k).trim();
+  C = { cost: g('--ch-cost'), profit: g('--ch-profit'), line: g('--ch-line'), grid: g('--line'), sub: g('--subtle'), muted: g('--muted'), ink: g('--ink'), panel: g('--panel'), soft: g('--panel-soft') };
+}
+function mixHex(a, b, p){ // p = phần trăm màu a
+  const h = x => { x = String(x).replace('#', ''); if (x.length === 3) x = x.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(x.substr(i, 2), 16) || 0); };
+  const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v * p / 100 + B[i] * (100 - p) / 100).toString(16).padStart(2, '0')).join('');
+}
+const RDOW = ['CN','T2','T3','T4','T5','T6','T7'];
+const num = v => Number(v) || 0;
+const live_ = b => b.status !== 'Đã hủy';
+const bDate = (b, basis) => String((basis === 'booked' ? b.bookedAt : b.checkIn) || '').slice(0, 10);
+const dOf = s => { const p = String(s).split('-').map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1); };
+const ddmm_ = d => pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
+const rpct = (v, d) => (v * 100).toFixed(d == null ? 1 : d).replace('.', ',') + '%';
+/* 29.611.000 → "29,6tr" ; 850.000 → "850k" */
+function shortMoney(v){
+  const a = Math.abs(v), s = v < 0 ? '-' : '';
+  if (a >= 1e9) return s + (a / 1e9).toFixed(1).replace('.0', '').replace('.', ',') + ' tỷ';
+  if (a >= 1e6) return s + (a / 1e6).toFixed(1).replace('.0', '').replace('.', ',') + 'tr';
+  if (a >= 1e3) return s + Math.round(a / 1e3) + 'k';
+  return s + a;
+}
+function periodOf(unit, anchor){
+  const y = anchor.getFullYear(), m = anchor.getMonth();
+  let s, e, label, short;
+  if (unit === 'week'){
+    s = new Date(y, m, anchor.getDate() - ((anchor.getDay() + 6) % 7)); e = new Date(s); e.setDate(s.getDate() + 7);
+    const last = new Date(e); last.setDate(e.getDate() - 1);
+    label = 'Tuần ' + ddmm_(s) + ' – ' + ddmm_(last) + '/' + last.getFullYear(); short = 'tuần trước';
+  } else if (unit === 'quarter'){
+    const q = Math.floor(m / 3); s = new Date(y, q * 3, 1); e = new Date(y, q * 3 + 3, 1);
+    label = 'Quý ' + (q + 1) + '/' + y; short = 'Q' + (q || 4) + '/' + (q ? y : y - 1);
+  } else if (unit === 'year'){
+    s = new Date(y, 0, 1); e = new Date(y + 1, 0, 1); label = 'Năm ' + y; short = 'năm ' + (y - 1);
+  } else {
+    s = new Date(y, m, 1); e = new Date(y, m + 1, 1); label = 'Tháng ' + (m + 1) + '/' + y;
+    const p = new Date(y, m - 1, 1); short = 'T' + (p.getMonth() + 1) + '/' + p.getFullYear();
+  }
+  return { s, e, label, short, si: isoDay(s), ei: isoDay(e), unit };
+}
+function shiftAnchor(unit, a, k){
+  const d = new Date(a);
+  if (unit === 'week') d.setDate(d.getDate() + 7 * k);
+  else if (unit === 'quarter') d.setMonth(d.getMonth() + 3 * k, 1);
+  else if (unit === 'year') d.setFullYear(d.getFullYear() + k, 0, 1);
+  else d.setMonth(d.getMonth() + k, 1);
+  return d;
+}
+const inPer = (b, P, basis) => { const d = bDate(b, basis); return !!d && d >= P.si && d < P.ei; };
+function sumUp(arr){
+  const t = { n: arr.length, rev: 0, cost: 0, profit: 0, paid: 0, due: 0, owe: 0, nights: 0 };
+  arr.forEach(b => { t.rev += num(b.total); t.cost += num(b.cost); t.profit += num(b.profit) || (num(b.total) - num(b.cost));
+    t.paid += num(b.paid); t.due += Math.max(0, num(b.due)); t.owe += nccOwe(b); t.nights += num(b.nights) * (num(b.rooms) || 1); });
+  t.margin = t.rev ? t.profit / t.rev : 0; t.avg = t.n ? t.profit / t.n : 0;
+  return t;
+}
+const profitOf = b => num(b.profit) || (num(b.total) - num(b.cost));
+/* Các cột của biểu đồ: tuần → 7 ngày, tháng → các tuần, quý/năm → các tháng */
+function bucketsOf(P){
+  const out = [];
+  if (P.unit === 'week'){
+    for (let i = 0; i < 7; i++){ const d = new Date(P.s); d.setDate(d.getDate() + i); const n = new Date(d); n.setDate(d.getDate() + 1);
+      out.push({ a: isoDay(d), b: isoDay(n), l1: RDOW[d.getDay()], l2: ddmm_(d), name: RDOW[d.getDay()] + ' ' + ddmm_(d) }); }
+  } else if (P.unit === 'month'){
+    let d = new Date(P.s), k = 1;
+    while (d < P.e){ const n = new Date(d); n.setDate(d.getDate() + (7 - ((d.getDay() + 6) % 7))); const end = n < P.e ? n : P.e;
+      const last = new Date(end); last.setDate(end.getDate() - 1);
+      out.push({ a: isoDay(d), b: isoDay(end), l1: 'Tuần ' + k, l2: pad(d.getDate()) + '–' + ddmm_(last), name: 'Tuần ' + k + ' (' + ddmm_(d) + ' – ' + ddmm_(last) + ')' }); d = end; k++; }
+  } else {
+    let d = new Date(P.s);
+    while (d < P.e){ const n = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+      out.push({ a: isoDay(d), b: isoDay(n), l1: 'T' + (d.getMonth() + 1), l2: '', name: 'Tháng ' + (d.getMonth() + 1) + '/' + d.getFullYear() }); d = n; }
+  }
+  return out;
+}
+function chgChip(cur, prev, kind){
+  if (kind === 'pt'){ const d = (cur - prev) * 100; return '<span class="chg">' + (d >= 0 ? '▲ ' : '▼ ') + Math.abs(d).toFixed(1).replace('.', ',') + ' điểm</span>'; }
+  if (kind === 'abs'){ const d = cur - prev; return '<span class="chg">' + (d >= 0 ? '▲ ' : '▼ ') + Math.abs(d) + '</span>'; }
+  if (!prev) return cur ? '<span class="chg">mới</span>' : '';
+  const r = cur / prev - 1; return '<span class="chg">' + (r >= 0 ? '▲ ' : '▼ ') + Math.abs(Math.round(r * 100)) + '%</span>';
+}
+/* Chấm điểm kỳ: tỷ suất lãi 25 + tăng trưởng lãi 25 + thu tiền khách 25 + việc tồn đọng 25 */
+function scoreOf(T, PV, alerts){
+  if (!T.n) return null;
+  const m = T.margin, s1 = m >= .1 ? 25 : m >= .07 ? 19 : m >= .04 ? 11 : m > 0 ? 5 : 0;
+  let s2 = 15; if (PV.profit > 0){ const g = T.profit / PV.profit - 1; s2 = g >= .1 ? 25 : g >= 0 ? 19 : g >= -.1 ? 11 : 4; }
+  const dr = T.rev ? T.due / T.rev : 0, s3 = dr <= 0 ? 25 : dr < .1 ? 19 : dr < .3 ? 11 : 4;
+  const urg = alerts.filter(a => a.urgent).length, s4 = urg === 0 ? 25 : urg <= 2 ? 15 : 6;
+  const s = s1 + s2 + s3 + s4;
+  return { s, tag: s >= 80 ? 'Rất tốt' : s >= 65 ? 'Tốt' : s >= 45 ? 'Trung bình' : 'Cần cải thiện', col: s >= 65 ? 'var(--c-lime)' : s >= 45 ? 'var(--c-yellow)' : 'var(--c-orange)' };
+}
+/* Việc cần xử lý: nhìn từ hôm nay tới 3 ngày tới (không phụ thuộc kỳ đang xem), cộng booking lãi thấp trong kỳ */
+function alertsOf(list){
+  const today = isoDay(new Date()), lim = isoDay(new Date(Date.now() + 3 * 864e5)), out = [];
+  const daysTo = d => Math.round((dOf(d) - dOf(today)) / 864e5);
+  const whenTxt = d => { const k = daysTo(d); return k <= 0 ? 'hôm nay' : 'còn ' + k + ' ngày'; };
+  BOOKINGS.filter(live_).forEach(b => {
+    const ci = String(b.checkIn || '').slice(0, 10); if (!ci || ci < today || ci > lim) return;
+    const who = '<b>' + esc(b.id) + ' · ' + esc(b.custName || '—') + '</b> — ' + esc(b.hotel || '—') + ', nhận ' + fmtDate(ci) + '. ';
+    if (b.status === 'Chưa gửi booking KS') out.push({ id: b.id, urgent: 1, chip: 'Sắp nhận phòng', col: '#FF6B5F', txt: who + '<b>Chưa gửi booking KS.</b>', when: whenTxt(ci), ord: 0 });
+    if (nccOwe(b) > 0) out.push({ id: b.id, urgent: 1, chip: 'Chưa tất toán', col: '#FFBE00', txt: who + 'Còn nợ NCC ' + fmtMoney(nccOwe(b)) + ' đ.', when: whenTxt(ci), ord: 1 });
+    if (num(b.due) > 0) out.push({ id: b.id, urgent: 1, chip: 'Khách còn nợ', col: 'var(--c-orange)', txt: who + 'Khách còn nợ ' + fmtMoney(b.due) + ' đ.', when: whenTxt(ci), ord: 2 });
+    if (b.status === 'Đã gửi booking KS') out.push({ id: b.id, urgent: 0, chip: 'Chưa confirm KH', col: 'var(--c-cyan)', txt: who + 'Chưa gửi confirm cho khách.', when: whenTxt(ci), ord: 3 });
+  });
+  list.forEach(b => { const t = num(b.total); if (t > 0 && profitOf(b) / t < .03)
+    out.push({ id: b.id, urgent: 0, chip: 'Lãi thấp', col: 'var(--c-purple)', txt: '<b>' + esc(b.id) + ' · ' + esc(b.custName || '—') + '</b> — ' + esc(b.hotel || '—') + ', lãi ' + fmtMoney(profitOf(b)) + ' đ (' + rpct(profitOf(b) / t) + ').', when: fmtDate(b.checkIn), ord: 4 }); });
+  return out.sort((a, b) => a.ord - b.ord);
+}
+function groupBy(list, keyFn){
+  const m = new Map();
+  list.forEach(b => { const k = keyFn(b); if (!m.has(k)) m.set(k, []); m.get(k).push(b); });
+  return [...m.entries()].map(([k, arr]) => Object.assign({ key: k, list: arr }, sumUp(arr))).sort((a, b) => b.profit - a.profit);
+}
+const custKey = b => String(b.custPhone || '').replace(/\D/g, '') || String(b.custName || '').trim().toLowerCase();
+function rankHtml(rows, color){
+  if (!rows.length) return '<div class="r-empty">Chưa có dữ liệu</div>';
+  const max = Math.max(1, ...rows.map(r => Math.max(0, r.v)));
+  return '<div class="r-rank">' + rows.map((r, i) => '<div class="r-rk"><span class="n">' + (i + 1) + '</span><div><div class="nm"><span>' + esc(r.name) + '</span><em>' + r.sub + '</em></div>' +
+    '<div class="tr"><div class="fl" style="width:' + (Math.max(0, r.v) / max * 100).toFixed(1) + '%;background:' + color + '"></div></div></div><span class="val">' + fmtMoney(r.v) + '</span></div>').join('') + '</div>';
+}
+function niceMax(v){ if (v <= 0) return 1e6; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
+function barChart(B){
+  const W = 640, Hh = 260, L = 48, R = 8, T = 22, Bt = 40, w = W - L - R, h = Hh - T - Bt;
+  const max = niceMax(Math.max(...B.map(b => b.rev), 1)), y = v => T + h - Math.max(0, v) / max * h;
+  let s = '<svg font-family="Inter Tight, system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Doanh thu theo kỳ">';
+  for (let i = 0; i <= 4; i++){ const v = max * i / 4; s += '<line stroke="' + C.grid + '" x1="' + L + '" x2="' + (L + w) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text fill="' + C.sub + '" font-size="11" x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + (v ? shortMoney(v) : '0') + '</text>'; }
+  const bw = w / B.length, bwid = Math.min(52, bw * .56), many = B.length > 8;
+  B.forEach((b, i) => {
+    const cx = L + bw * i + bw / 2, x = cx - bwid / 2, cost = Math.max(0, Math.min(b.cost, b.rev)), pr = Math.max(0, b.rev - cost);
+    const tip = '<b>' + esc(b.name) + '</b><br>' + b.n + ' booking<br>Doanh thu: ' + fmtMoney(b.rev) + ' đ<br>Giá mua: ' + fmtMoney(b.cost) + ' đ<br><b>Lãi: ' + fmtMoney(b.profit) + ' đ' + (b.rev ? ' (' + rpct(b.profit / b.rev) + ')' : '') + '</b>';
+    s += '<g data-tip="' + esc(tip) + '"><rect x="' + (L + bw * i) + '" y="' + T + '" width="' + bw + '" height="' + h + '" fill="transparent"/>';
+    if (b.rev > 0){
+      const yc = y(cost), top = y(b.rev), r = Math.min(4, bwid / 2);
+      s += '<rect class="m" x="' + x + '" y="' + yc + '" width="' + bwid + '" height="' + (y(0) - yc) + '" fill="' + C.cost + '"/>';
+      if (pr > 0){ const hp = Math.max(1, yc - top - 2), rr = Math.min(r, hp);
+        s += '<path class="m" fill="' + C.profit + '" d="M' + x + ',' + (top + hp) + 'V' + (top + rr) + 'Q' + x + ',' + top + ' ' + (x + rr) + ',' + top + 'H' + (x + bwid - rr) + 'Q' + (x + bwid) + ',' + top + ' ' + (x + bwid) + ',' + (top + rr) + 'V' + (top + hp) + 'Z"/>'; }
+      if (!many || b.rev === Math.max(...B.map(z => z.rev))) s += '<text fill="' + C.ink + '" font-size="11" font-weight="500" x="' + cx + '" y="' + (top - 7) + '" text-anchor="middle">' + shortMoney(b.rev) + '</text>';
+    }
+    s += '<text fill="' + C.sub + '" font-size="11" x="' + cx + '" y="' + (T + h + 16) + '" text-anchor="middle">' + esc(b.l1) + '</text>';
+    if (b.l2) s += '<text fill="' + C.sub + '" font-size="11" x="' + cx + '" y="' + (T + h + 30) + '" text-anchor="middle" font-size="10">' + esc(b.l2) + '</text>';
+    s += '</g>';
+  });
+  return s + '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="' + C.sub + '"/></svg>';
+}
+function lineChart(D){
+  const W = 460, Hh = 260, L = 46, R = 22, T = 22, Bt = 30, w = W - L - R, h = Hh - T - Bt;
+  const vals = D.map(d => d.v), mn = Math.min(0, ...vals), mx = niceMax(Math.max(...vals, 1));
+  const span = mx - mn || 1, x = i => L + i * (w / Math.max(1, D.length - 1)), y = v => T + h - (v - mn) / span * h;
+  let s = '<svg font-family="Inter Tight, system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Lãi các kỳ gần nhất">';
+  for (let i = 0; i <= 4; i++){ const v = mn + span * i / 4; s += '<line stroke="' + C.grid + '" x1="' + L + '" x2="' + (L + w) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text fill="' + C.sub + '" font-size="11" x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + (Math.abs(v) < 1 ? '0' : shortMoney(v)) + '</text>'; }
+  D.forEach((d, i) => { s += '<text fill="' + C.sub + '" font-size="11" x="' + x(i) + '" y="' + (T + h + 18) + '" text-anchor="middle">' + esc(d.l) + '</text>'; });
+  const avg = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
+  s += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(avg) + '" y2="' + y(avg) + '" stroke="' + C.muted + '" stroke-width="1.5" stroke-dasharray="5 5"/>';
+  s += '<text fill="' + C.sub + '" font-size="11" x="' + (L + 4) + '" y="' + (y(avg) - 6) + '">TB ' + shortMoney(avg) + '</text>';
+  s += '<path d="M' + x(0) + ',' + y(mn) + ' ' + D.map((d, i) => 'L' + x(i) + ',' + y(d.v)).join(' ') + ' L' + x(D.length - 1) + ',' + y(mn) + 'Z" fill="' + C.line + '" opacity=".12"/>';
+  s += '<path d="' + D.map((d, i) => (i ? 'L' : 'M') + x(i) + ',' + y(d.v)).join(' ') + '" fill="none" stroke="' + C.line + '" stroke-width="2" stroke-linejoin="round"/>';
+  const best = vals.indexOf(Math.max(...vals));
+  D.forEach((d, i) => { const last = i === D.length - 1;
+    s += '<g data-tip="' + esc('<b>' + d.name + '</b><br>Lãi: ' + fmtMoney(d.v) + ' đ<br>' + d.n + ' booking') + '"><circle cx="' + x(i) + '" cy="' + y(d.v) + '" r="14" fill="transparent"/><circle class="m" cx="' + x(i) + '" cy="' + y(d.v) + '" r="' + (last ? 6 : 4) + '" fill="' + C.line + '" stroke="' + C.panel + '" stroke-width="2"/>';
+    if (last || i === best) s += '<text fill="' + C.ink + '" font-size="11" font-weight="500" x="' + x(i) + '" y="' + (y(d.v) - 12) + '" text-anchor="middle">' + shortMoney(d.v) + '</text>';
+    s += '</g>'; });
+  return s + '</svg>';
+}
+function reportData(unit, anchor, basis){
+  const P = periodOf(unit, anchor), PP = periodOf(unit, shiftAnchor(unit, anchor, -1));
+  const list = BOOKINGS.filter(b => live_(b) && inPer(b, P, basis));
+  const prev = BOOKINGS.filter(b => live_(b) && inPer(b, PP, basis));
+  const cancelled = BOOKINGS.filter(b => !live_(b) && inPer(b, P, basis)).length;
+  return { P, PP, list, prev, cancelled, T: sumUp(list), PV: sumUp(prev) };
+}
+function notesOf(R, buckets, hotels, alerts){
+  const { T, PV, P } = R, out = [], cmp = P.unit === 'month' ? P.short : P.unit === 'week' ? 'tuần trước' : P.short;
+  if (PV.rev > 0){ const g = T.rev / PV.rev - 1;
+    out.push([g >= 0 ? 'good' : 'warn', g >= 0 ? '↑' : '↓', '<b>Doanh thu ' + (g >= 0 ? 'tăng ' : 'giảm ') + Math.abs(Math.round(g * 100)) + '%</b> so với ' + cmp + ' (' + shortMoney(PV.rev) + ' → ' + shortMoney(T.rev) + ').']);
+  } else out.push(['tip', 'i', '<b>Chưa có số liệu ' + cmp + '</b> để so sánh. Kỳ này: ' + T.n + ' booking, doanh thu ' + shortMoney(T.rev) + '.']);
+  const low = R.list.filter(b => num(b.total) > 0 && profitOf(b) / num(b.total) < .03).length;
+  out.push([T.margin >= .08 ? 'good' : 'warn', T.margin >= .08 ? '✓' : '!', '<b>Tỷ suất lãi ' + rpct(T.margin) + '</b>' + (PV.rev ? ' (' + cmp + ': ' + rpct(PV.margin) + ')' : '') + '.' + (low ? ' Có ' + low + ' booking lãi dưới 3%.' : '')]);
+  const owing = R.list.filter(b => num(b.due) > 0);
+  out.push(owing.length ? ['bad', '●', '<b>Khách còn nợ ' + shortMoney(T.due) + '</b> (' + owing.length + ' booking). Nhắc khách chuyển khoản trước ngày nhận phòng.'] : ['good', '✓', '<b>Khách đã trả đủ 100%</b> cho booking kỳ này.']);
+  const nccN = R.list.filter(b => nccOwe(b) > 0).length, soon = alerts.filter(a => a.chip === 'Chưa tất toán').length;
+  out.push(nccN ? ['bad', '●', '<b>Còn nợ NCC ' + shortMoney(T.owe) + '</b> (' + nccN + ' booking).' + (soon ? ' ' + soon + ' booking nhận phòng trong 3 ngày tới mà chưa tất toán.' : '')] : ['good', '✓', '<b>Đã tất toán hết nhà cung cấp</b> cho booking kỳ này.']);
+  if (hotels.length && T.profit > 0) out.push(['tip', '★', '<b>' + esc(hotels[0].key) + '</b> mang lãi nhiều nhất (' + shortMoney(hotels[0].profit) + ', ' + Math.round(hotels[0].profit / T.profit * 100) + '% tổng lãi).']);
+  const busy = buckets.slice().sort((a, b) => b.n - a.n)[0];
+  if (busy && busy.n) out.push(['tip', '★', '<b>' + esc(busy.name) + '</b> bận nhất: ' + busy.n + ' booking, doanh thu ' + shortMoney(busy.rev) + '.']);
+  return out.slice(0, 6);
+}
+function renderReport(){
+  chartColors();
+  const R = reportData(RP.unit, RP.anchor, RP.basis), { P, T, PV, list } = R;
+  el('rLabel').textContent = P.label;
+  el('rCmp').textContent = 'So với: ' + (P.unit === 'week' ? 'tuần trước' : R.PP.label);
+  el('rUnit').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.u === RP.unit));
+  const buckets = bucketsOf(P).map(k => Object.assign(k, sumUp(list.filter(b => { const d = bDate(b, RP.basis); return d >= k.a && d < k.b; }))));
+  const hotels = groupBy(list, b => String(b.hotel || '').trim() || '(chưa ghi KS)');
+  const nccs = groupBy(list, b => String(b.supplier || '').trim() || '(chưa ghi NCC)');
+  const alerts = alertsOf(list), sc = scoreOf(T, PV, alerts);
+  const cmpS = P.unit === 'week' ? 'tuần trước' : P.short;
+  let h = '<div class="r-kpis">' +
+    '<div class="r-kpi"><div class="k">Doanh thu</div><div class="v">' + fmtMoney(T.rev) + '</div><div class="d">' + chgChip(T.rev, PV.rev) + ' ' + cmpS + ': ' + shortMoney(PV.rev) + '</div></div>' +
+    '<div class="r-kpi"><div class="k">Lãi</div><div class="v">' + fmtMoney(T.profit) + '</div><div class="d">' + chgChip(T.profit, PV.profit) + ' ' + cmpS + ': ' + shortMoney(PV.profit) + '</div></div>' +
+    '<div class="r-kpi"><div class="k">Tỷ suất lãi</div><div class="v">' + rpct(T.margin) + '</div><div class="d">' + (PV.rev ? chgChip(T.margin, PV.margin, 'pt') + ' ' + cmpS + ': ' + rpct(PV.margin) : 'Lãi ÷ doanh thu') + '</div></div>' +
+    '<div class="r-kpi"><div class="k">Số booking</div><div class="v">' + T.n + '</div><div class="d">' + chgChip(T.n, PV.n, 'abs') + ' ' + cmpS + ': ' + PV.n + (R.cancelled ? ' · huỷ ' + R.cancelled : '') + '</div></div>' +
+    '<div class="r-kpi"><div class="k">Đêm phòng</div><div class="v">' + T.nights + '</div><div class="d">' + chgChip(T.nights, PV.nights) + ' TB ' + (T.n ? (T.nights / T.n).toFixed(1).replace('.', ',') : '0') + ' đêm/booking</div></div>' +
+    '<div class="r-kpi"><div class="k">Lãi TB / booking</div><div class="v">' + fmtMoney(Math.round(T.avg)) + '</div><div class="d">' + chgChip(T.avg, PV.avg) + ' ' + cmpS + ': ' + shortMoney(PV.avg) + '</div></div>' +
+    '</div><div class="r-grid">';
+  // Đánh giá
+  if (sc){
+    h += '<div class="r-card r-c12"><h3>🧭 Đánh giá ' + esc(P.label.toLowerCase()) + ' <span class="r-tag" style="background:' + sc.col + '">' + sc.tag + '</span></h3>' +
+      '<div class="sub">App tự đọc số liệu và viết nhận xét. Điểm = tỷ suất lãi (25) + tăng trưởng lãi (25) + thu tiền khách (25) + việc gấp tồn đọng (25).</div>' +
+      '<div class="r-review"><div class="r-score" style="background:conic-gradient(' + sc.col + ' 0 ' + sc.s + '%, var(--panel-soft) ' + sc.s + '% 100%)"><div><b>' + sc.s + '</b><span>/ 100 điểm</span></div></div>' +
+      '<ul class="r-notes">' + notesOf(R, buckets, hotels, alerts).map(n => '<li><span class="r-i ' + n[0] + '">' + n[1] + '</span><div>' + n[2] + '</div></li>').join('') + '</ul></div></div>';
+  } else h += '<div class="r-card r-c12"><h3>🧭 Đánh giá</h3><div class="r-empty">Chưa có booking nào trong ' + esc(P.label.toLowerCase()) + ' (tính theo ' + (RP.basis === 'in' ? 'ngày nhận phòng' : 'ngày đặt') + '). Bấm ◀ ▶ để xem kỳ khác.</div></div>';
+  // Biểu đồ cột
+  const unitTxt = P.unit === 'week' ? 'ngày' : P.unit === 'month' ? 'tuần' : 'tháng';
+  h += '<div class="r-card r-c7 r-chart"><h3>Doanh thu theo ' + unitTxt + '</h3><div class="sub">Mỗi cột = doanh thu, chia thành <b>giá mua</b> (trả NCC) và <b>lãi</b>. Rê chuột (hoặc chạm) vào cột để xem số.</div>' +
+    '<div class="r-legend"><span><i style="background:var(--ch-cost)"></i>Giá mua</span><span><i style="background:var(--ch-profit)"></i>Lãi</span></div>' +
+    (T.n ? barChart(buckets) : '<div class="r-empty">Chưa có booking</div>') + '</div>';
+  // Xu hướng 6 kỳ
+  const trend = []; for (let k = 5; k >= 0; k--){ const a = shiftAnchor(RP.unit, RP.anchor, -k), PK = periodOf(RP.unit, a), t = sumUp(BOOKINGS.filter(b => live_(b) && inPer(b, PK, RP.basis)));
+    trend.push({ v: t.profit, n: t.n, name: PK.label, l: RP.unit === 'month' ? 'T' + (PK.s.getMonth() + 1) : RP.unit === 'quarter' ? 'Q' + (Math.floor(PK.s.getMonth() / 3) + 1) + '/' + String(PK.s.getFullYear()).slice(2) : RP.unit === 'year' ? String(PK.s.getFullYear()) : ddmm_(PK.s) }); }
+  const unitName = { week: 'tuần', month: 'tháng', quarter: 'quý', year: 'năm' }[RP.unit];
+  h += '<div class="r-card r-c5 r-chart"><h3>Lãi 6 ' + unitName + ' gần nhất</h3><div class="sub">Đường lãi theo ' + unitName + ' · nét đứt = trung bình 6 ' + unitName + '.</div>' + lineChart(trend) + '</div>';
+  // Top khách sạn
+  h += '<div class="r-card r-c4"><h3>🏨 Top khách sạn</h3><div class="sub">Xếp theo lãi · chữ xám = số booking và tỷ suất lãi.</div>' +
+    rankHtml(hotels.slice(0, 5).map(g => ({ name: g.key, sub: g.n + ' bk · ' + rpct(g.margin), v: g.profit })), 'var(--c-cyan)') + '</div>';
+  // NCC
+  h += '<div class="r-card r-c4"><h3>🤝 Nhà cung cấp</h3><div class="sub">Mua bao nhiêu, lãi bao nhiêu, còn nợ bao nhiêu.</div>' +
+    (nccs.length ? '<table class="r-tbl"><tr><th>NCC</th><th>Booking</th><th>Giá mua</th><th>Lãi TB</th><th>Còn nợ</th></tr>' +
+      nccs.slice(0, 6).map(g => '<tr><td>' + esc(g.key) + '</td><td>' + g.n + '</td><td>' + shortMoney(g.cost) + '</td><td>' + rpct(g.margin) + '</td><td class="' + (g.owe ? 'red' : '') + '">' + (g.owe ? shortMoney(g.owe) : '0') + '</td></tr>').join('') + '</table>'
+      : '<div class="r-empty">Chưa có dữ liệu</div>') + '</div>';
+  // Khách hàng
+  const allCount = new Map(); BOOKINGS.filter(live_).forEach(b => { const k = custKey(b); if (k) allCount.set(k, (allCount.get(k) || 0) + 1); });
+  const custs = groupBy(list, b => custKey(b) || '?').map(g => Object.assign(g, { name: g.list[0].custName || '—', times: allCount.get(g.key) || g.n }));
+  const loyal = custs.filter(c => c.times >= 2).length;
+  h += '<div class="r-card r-c4"><h3>👥 Khách hàng</h3><div class="sub">' + custs.length + ' khách · <b>' + loyal + ' khách quen</b> (đặt từ lần 2) · ' + (custs.length - loyal) + ' khách mới.</div>' +
+    rankHtml(custs.slice(0, 5).map(c => ({ name: c.name, sub: c.times + ' lần · ' + (c.times >= 2 ? 'khách quen' : 'khách mới'), v: c.profit })), 'var(--c-pink)') + '</div>';
+  // Ngày nhận phòng theo thứ
+  const dow = [0, 0, 0, 0, 0, 0, 0]; list.forEach(b => { const ci = String(b.checkIn || '').slice(0, 10); if (ci) dow[(dOf(ci).getDay() + 6) % 7]++; });
+  const dmax = Math.max(1, ...dow), wk = dow[4] + dow[5], top2 = T.n ? Math.round(wk / T.n * 100) : 0;
+  h += '<div class="r-card r-c5"><h3>📆 Khách hay nhận phòng ngày nào?</h3><div class="sub">Số booking nhận phòng theo thứ trong tuần · màu đậm = nhiều.</div><div class="r-heat">' +
+    ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((d, i) => { const k = dow[i] / dmax, p = dow[i] ? Math.round(18 + k * 82) : 0;
+      return '<div style="background:' + mixHex(C.profit, C.soft, p) + ';color:' + (k > .5 ? '#14140F' : 'var(--ink)') + '" title="' + d + ': ' + dow[i] + ' booking"><small>' + d + '</small><b>' + dow[i] + '</b></div>'; }).join('') +
+    '</div><div class="sub" style="margin:12px 0 0">' + (T.n ? '👉 Thứ Sáu &amp; Thứ Bảy chiếm ' + top2 + '% số booking nhận phòng.' + (top2 >= 50 ? ' Nên chốt phòng với NCC từ giữa tuần.' : '') : '') + '</div></div>';
+  // Cần xử lý
+  h += '<div class="r-card r-c7"><h3>⚠️ Cần xử lý</h3><div class="sub">Booking nhận phòng từ hôm nay tới 3 ngày tới cần để ý, và booking lãi dưới 3% trong kỳ. Bấm vào dòng để mở booking.</div>' +
+    (alerts.length ? '<div class="r-alerts">' + alerts.slice(0, 10).map(a => '<div class="r-al" data-id="' + esc(a.id) + '"><span class="r-chip" style="background:' + a.col + '">' + a.chip + '</span><div>' + a.txt + '</div><span class="when">' + a.when + '</span></div>').join('') +
+      (alerts.length > 10 ? '<div class="sub">… và ' + (alerts.length - 10) + ' việc khác</div>' : '') + '</div>' : '<div class="r-empty">✅ Không có việc gấp. Mọi booking 3 ngày tới đã ổn.</div>') + '</div>';
+  el('rBody').innerHTML = h + '</div>';
+}
+/* điều khiển */
+el('rUnit').addEventListener('click', e => { const b = e.target.closest('button[data-u]'); if (!b) return; RP.unit = b.dataset.u; RP.anchor = new Date(RP.anchor); renderReport(); });
+el('rPrev').onclick = () => { RP.anchor = shiftAnchor(RP.unit, RP.anchor, -1); renderReport(); };
+el('rNext').onclick = () => { RP.anchor = shiftAnchor(RP.unit, RP.anchor, 1); renderReport(); };
+el('rBasis').onchange = () => { RP.basis = el('rBasis').value; renderReport(); };
+el('rBody').addEventListener('click', e => { const a = e.target.closest('.r-al[data-id]'); if (a) openReport(a.dataset.id); });
+/* chú thích khi rê chuột / chạm vào biểu đồ */
+function rTipMove(e){
+  const g = e.target.closest && e.target.closest('[data-tip]'), t = el('rTip');
+  if (!g || !el('rBody').contains(g)){ t.style.display = 'none'; return; }
+  t.innerHTML = g.getAttribute('data-tip'); t.style.display = 'block';
+  const x = Math.min(e.clientX + 14, window.innerWidth - t.offsetWidth - 8), y = Math.max(8, e.clientY - t.offsetHeight - 12);
+  t.style.left = x + 'px'; t.style.top = y + 'px';
+}
+el('rBody').addEventListener('mousemove', rTipMove);
+el('rBody').addEventListener('click', rTipMove);
+el('rBody').addEventListener('mouseleave', () => { el('rTip').style.display = 'none'; });
+window.addEventListener('scroll', () => { el('rTip').style.display = 'none'; }, { passive: true });
+
+/* Lưu ảnh báo cáo */
+el('rPng').onclick = async () => {
+  toast('Đang tạo ảnh báo cáo...', 15000);
+  try { await loadHtml2canvas(); } catch(e){ toast('❌ ' + e.message, 6000); return; }
+  const v = el('viewReport'), bg = getComputedStyle(document.body).backgroundColor;
+  const name = 'Bao-cao-' + el('rLabel').textContent.replace(/[^\dA-Za-zÀ-ỹ]+/g, '-').replace(/-+$/, '');
+  try{
+    const c = await html2canvas(v, { scale: 2, backgroundColor: bg, useCORS: true });
+    if (IS_PHONE()){
+      INV_BLOB = await new Promise(r => c.toBlob(r, 'image/png')); INV_NAME = name + '.png';
+      if (!INV_BLOB) throw new Error('ảnh trống');
+      showImgModal('Báo cáo'); toast('✅ Ảnh báo cáo đã sẵn sàng');
+    } else {
+      const a = document.createElement('a'); a.download = name + '.png'; a.href = c.toDataURL('image/png');
+      document.body.appendChild(a); a.click(); a.remove(); toast('✅ Đã tải ảnh báo cáo');
+    }
+  } catch(e){ toast('❌ Không tạo được ảnh: ' + e.message, 5000); }
+};
+
+/* ================= XUẤT EXCEL ================= */
+function loadExcelJS(){
+  if (window.ExcelJS) return Promise.resolve();
+  return new Promise((ok, fail) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+    sc.onload = ok; sc.onerror = () => fail(new Error('Không tải được công cụ tạo file Excel (kiểm tra mạng)'));
+    document.head.appendChild(sc);
+    setTimeout(() => fail(new Error('Tải công cụ Excel quá lâu')), 30000);
+  });
+}
+function xlPeriods(unit){
+  // các kỳ có booking (theo cả 2 loại ngày) + kỳ hiện tại, mới nhất trước
+  const set = new Map(), add = d => { const P = periodOf(unit, d); set.set(P.si, P); };
+  add(new Date()); add(RP.anchor);
+  BOOKINGS.forEach(b => [b.checkIn, b.bookedAt].forEach(s => { s = String(s || '').slice(0, 10); if (/^\d{4}-\d\d-\d\d$/.test(s)) add(dOf(s)); }));
+  return [...set.values()].sort((a, b) => b.si.localeCompare(a.si));
+}
+function xlFill(keepSi){
+  const unit = el('xlUnit').value, ps = xlPeriods(unit);
+  el('xlPeriod').innerHTML = ps.map(P => '<option value="' + P.si + '">' + esc(P.label) + '</option>').join('');
+  const want = keepSi || periodOf(unit, RP.anchor).si;
+  el('xlPeriod').value = ps.some(P => P.si === want) ? want : ps[0].si;
+  xlInfo();
+}
+function xlFileName(P){
+  const s = P.s, u = P.unit;
+  return 'Booking-' + (u === 'week' ? 'Tuan-' + pad(s.getDate()) + '-' + pad(s.getMonth() + 1) + '-' + s.getFullYear() : u === 'quarter' ? 'Quy-' + (Math.floor(s.getMonth() / 3) + 1) + '-' + s.getFullYear() : u === 'year' ? 'Nam-' + s.getFullYear() : 'Thang-' + pad(s.getMonth() + 1) + '-' + s.getFullYear()) + '.xlsx';
+}
+function xlCur(){ return periodOf(el('xlUnit').value, dOf(el('xlPeriod').value)); }
+function xlInfo(){
+  const P = xlCur(), basis = el('xlBasis').value;
+  const n = BOOKINGS.filter(b => (el('xlCancel').checked || live_(b)) && inPer(b, P, basis)).length;
+  el('xlInfo').innerHTML = 'Tên file: <b>' + xlFileName(P) + '</b> · ' + n + ' booking';
+  el('xlGo').disabled = !n || !['xlS1', 'xlS2', 'xlS3', 'xlS4'].some(id => el(id).checked);
+}
+el('rXlsx').onclick = () => {
+  el('xlUnit').value = RP.unit; el('xlBasis').value = RP.basis; xlFill();
+  el('xlModal').style.display = 'flex'; document.body.classList.add('rp-open');
+};
+function closeXl(){ el('xlModal').style.display = 'none'; document.body.classList.remove('rp-open'); }
+el('xlCancelBtn').onclick = closeXl;
+el('xlModal').addEventListener('click', e => { if (e.target === el('xlModal')) closeXl(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && el('xlModal').style.display === 'flex') closeXl(); });
+el('xlUnit').onchange = () => xlFill();
+['xlPeriod', 'xlBasis', 'xlCancel', 'xlS1', 'xlS2', 'xlS3', 'xlS4'].forEach(id => el(id).addEventListener('change', xlInfo));
+el('xlGo').onclick = async () => {
+  const btn = el('xlGo'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Đang tạo file...';
+  try {
+    await loadExcelJS();
+    const P = xlCur(), basis = el('xlBasis').value;
+    const buf = await buildWorkbook(P, basis, { s1: el('xlS1').checked, s2: el('xlS2').checked, s3: el('xlS3').checked, s4: el('xlS4').checked, cancel: el('xlCancel').checked });
+    const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name = xlFileName(P);
+    const file = typeof File === 'function' ? new File([blob], name, { type: blob.type }) : null;
+    if (IS_PHONE() && file && navigator.canShare && navigator.canShare({ files: [file] })){
+      try { await navigator.share({ files: [file], title: name }); } catch(e){ if (e.name !== 'AbortError') throw e; }
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }
+    toast('✅ Đã tạo ' + name + ' — xem trong thư mục Tải về', 5000); closeXl();
+  } catch(e){ toast('❌ Không tạo được file Excel: ' + (e.message || e), 6000); }
+  finally { btn.textContent = old; xlInfo(); }
+};
+async function buildWorkbook(P, basis, o){
+  const PP = periodOf(P.unit, shiftAnchor(P.unit, P.s, -1));
+  const all = BOOKINGS.filter(b => inPer(b, P, basis)).sort((a, b) => bDate(a, basis).localeCompare(bDate(b, basis)) || String(a.id).localeCompare(String(b.id)));
+  const list = all.filter(live_), T = sumUp(list), PV = sumUp(BOOKINGS.filter(b => live_(b) && inPer(b, PP, basis)));
+  const wb = new ExcelJS.Workbook(); wb.creator = SETTINGS.company || 'Minh Nguyên Booking'; wb.created = new Date();
+  const LIME = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFBEFF50' } }, GREY = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF5F5EB' } };
+  const MONEY = '#,##0', BD = { bottom: { style: 'thin', color: { argb: 'FFD2D2C8' } } };
+  const head = (ws, cols, r) => { const row = ws.getRow(r); cols.forEach((c, i) => { const x = row.getCell(i + 1); x.value = c; x.font = { bold: true }; x.fill = LIME; x.alignment = { vertical: 'middle', wrapText: true }; }); row.height = 30; };
+  const widths = (ws, w) => w.forEach((v, i) => { ws.getColumn(i + 1).width = v; });
+  const fmtCols = (ws, cols, from, to) => { for (let r = from; r <= to; r++) cols.forEach(c => { const x = ws.getRow(r).getCell(c); if (typeof x.value === 'number') x.numFmt = MONEY; }); };
+  const lines = (ws, from, to, nc) => { for (let r = from; r <= to; r++) for (let c = 1; c <= nc; c++) ws.getRow(r).getCell(c).border = BD; };
+  const totalRow = (ws, r, vals) => { const row = ws.getRow(r); Object.keys(vals).forEach(c => { const x = row.getCell(Number(c)); x.value = vals[c]; x.font = { bold: true }; x.fill = GREY; }); };
+  const co = (SETTINGS.company || 'Minh Nguyên Booking').toUpperCase(), now = new Date();
+  const basisTxt = basis === 'in' ? 'ngày nhận phòng' : 'ngày đặt';
+  const prevName = P.unit === 'week' ? 'Tuần trước' : PP.label;
+  if (o.s1){
+    const ws = wb.addWorksheet('Tổng hợp');
+    ws.getCell('A1').value = 'BÁO CÁO ' + P.label.toUpperCase() + ' — ' + co; ws.getCell('A1').font = { bold: true, size: 14 };
+    ws.getCell('A2').value = 'Tính theo ' + basisTxt + ' · xuất lúc ' + fmtDate(isoDay(now)) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ' · không tính booking đã huỷ'; ws.getCell('A2').font = { italic: true, color: { argb: 'FF6E6E64' } };
+    head(ws, ['Chỉ số', P.label, prevName, 'Thay đổi'], 4);
+    const items = [['Số booking', T.n, PV.n, '0'], ['Doanh thu', T.rev, PV.rev, MONEY], ['Giá mua', T.cost, PV.cost, MONEY], ['Lãi', T.profit, PV.profit, MONEY], ['Tỷ suất lãi', T.margin, PV.margin, '0.0%'],
+      ['Lãi trung bình / booking', Math.round(T.avg), Math.round(PV.avg), MONEY], ['Đã thu', T.paid, PV.paid, MONEY], ['Khách còn nợ', T.due, PV.due, MONEY], ['Còn nợ NCC (chưa tất toán)', T.owe, PV.owe, MONEY], ['Số đêm phòng', T.nights, PV.nights, '0']];
+    items.forEach((it, i) => { const r = ws.getRow(5 + i); r.getCell(1).value = it[0]; r.getCell(2).value = it[1]; r.getCell(3).value = it[2]; r.getCell(2).numFmt = r.getCell(3).numFmt = it[3];
+      const d = r.getCell(4); if (it[3] === '0.0%'){ d.value = it[1] - it[2]; d.numFmt = '+0.0%;-0.0%'; } else if (it[2]){ d.value = it[1] / it[2] - 1; d.numFmt = '+0%;-0%'; } });
+    lines(ws, 5, 4 + items.length, 4);
+    const R = { T, PV, P, list }, hotels = groupBy(list, b => String(b.hotel || '').trim() || '(chưa ghi KS)');
+    const bk = bucketsOf(P).map(k => Object.assign(k, sumUp(list.filter(b => { const d = bDate(b, basis); return d >= k.a && d < k.b; }))));
+    const r0 = 6 + items.length; ws.getCell('A' + r0).value = 'Nhận xét'; ws.getCell('A' + r0).font = { bold: true };
+    notesOf(R, bk, hotels, alertsOf(list)).forEach((n, i) => { ws.getCell('A' + (r0 + 1 + i)).value = '• ' + n[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'); });
+    widths(ws, [34, 18, 18, 12]);
+  }
+  if (o.s2){
+    const ws = wb.addWorksheet('Danh sách booking', { views: [{ state: 'frozen', xSplit: 3, ySplit: 1 }] });
+    const cols = ['Booking ID', 'Ngày đặt', 'Tên khách', 'Điện thoại', 'Khách sạn', 'Nhận phòng', 'Trả phòng', 'Số đêm', 'Số phòng', 'Loại phòng', 'Người lớn', 'Trẻ em',
+      'Giá bán', 'Đã thu', 'Khách còn nợ', 'Nhà cung cấp', 'Giá mua', 'Trả NCC', 'Đã cọc NCC', 'Còn nợ NCC', 'Lãi', 'Tỷ suất lãi', 'Trạng thái booking', 'Ghi chú nội bộ'];
+    head(ws, cols, 1);
+    const src = o.cancel ? all : list;
+    src.forEach((b, i) => { const t = num(b.total), pr = profitOf(b), r = ws.getRow(2 + i);
+      [b.id, fmtDate(String(b.bookedAt || '').slice(0, 10)), b.custName || '', String(b.custPhone || ''), b.hotel || '', fmtDate(b.checkIn), fmtDate(b.checkOut), num(b.nights), num(b.rooms) || 1, b.roomType || '', num(b.adults), num(b.children),
+        t, num(b.paid), Math.max(0, num(b.due)), b.supplier || '', num(b.cost), normSup(b.supplierPaid), normSup(b.supplierPaid) === 'Đã cọc' ? num(b.supplierDeposit) : 0, nccOwe(b), pr, t ? pr / t : 0, b.status || '', b.internalNote || '']
+        .forEach((v, j) => { r.getCell(j + 1).value = v; });
+      r.getCell(22).numFmt = '0.0%';
+      if (!live_(b)) for (let c = 1; c <= cols.length; c++) r.getCell(c).font = { color: { argb: 'FF999990' }, strike: true }; });
+    const tr = src.length + 2;
+    totalRow(ws, tr, { 1: 'TỔNG CỘNG (không tính huỷ)', 8: list.reduce((a, b) => a + num(b.nights), 0), 13: T.rev, 14: T.paid, 15: T.due, 17: T.cost, 20: T.owe, 21: T.profit, 22: T.margin });
+    ws.getRow(tr).getCell(22).numFmt = '0.0%';
+    fmtCols(ws, [13, 14, 15, 17, 19, 20, 21], 2, tr); lines(ws, 2, tr, cols.length);
+    ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: Math.max(1, tr - 1), column: cols.length } };
+    widths(ws, [11, 11, 22, 12, 24, 11, 11, 7, 7, 18, 8, 7, 13, 13, 13, 18, 13, 13, 12, 13, 12, 9, 20, 30]);
+  }
+  if (o.s3){
+    [['Theo khách sạn', 'Khách sạn', b => String(b.hotel || '').trim() || '(chưa ghi KS)'], ['Theo nhà cung cấp', 'Nhà cung cấp', b => String(b.supplier || '').trim() || '(chưa ghi NCC)']].forEach(([title, label, fn]) => {
+      const ws = wb.addWorksheet(title, { views: [{ state: 'frozen', ySplit: 1 }] });
+      head(ws, [label, 'Số booking', 'Đêm phòng', 'Doanh thu', 'Giá mua', 'Lãi', 'Tỷ suất lãi', 'Còn nợ NCC'], 1);
+      const gs = groupBy(list, fn);
+      gs.forEach((g, i) => { const r = ws.getRow(2 + i); [g.key, g.n, g.nights, g.rev, g.cost, g.profit, g.margin, g.owe].forEach((v, j) => { r.getCell(j + 1).value = v; }); r.getCell(7).numFmt = '0.0%'; });
+      const tr = gs.length + 2; totalRow(ws, tr, { 1: 'TỔNG CỘNG', 2: T.n, 3: T.nights, 4: T.rev, 5: T.cost, 6: T.profit, 7: T.margin, 8: T.owe }); ws.getRow(tr).getCell(7).numFmt = '0.0%';
+      fmtCols(ws, [4, 5, 6, 8], 2, tr); lines(ws, 2, tr, 8); widths(ws, [28, 11, 11, 15, 15, 14, 11, 14]);
+    });
+  }
+  if (o.s4){
+    const ws = wb.addWorksheet('Công nợ');
+    ws.getCell('A1').value = 'KHÁCH CÒN NỢ'; ws.getCell('A1').font = { bold: true, size: 12 };
+    head(ws, ['Booking ID', 'Tên khách', 'Điện thoại', 'Nhận phòng', 'Giá bán', 'Đã thu', 'Còn nợ'], 2);
+    let r = 3; const owe1 = list.filter(b => num(b.due) > 0);
+    owe1.forEach(b => { [b.id, b.custName || '', String(b.custPhone || ''), fmtDate(b.checkIn), num(b.total), num(b.paid), num(b.due)].forEach((v, j) => { ws.getRow(r).getCell(j + 1).value = v; }); r++; });
+    if (!owe1.length){ ws.getRow(r).getCell(1).value = 'Không có khách nào còn nợ ✓'; r++; }
+    totalRow(ws, r, { 1: 'TỔNG', 7: T.due }); fmtCols(ws, [5, 6, 7], 3, r); lines(ws, 3, r, 7);
+    r += 2; ws.getRow(r).getCell(1).value = 'CHƯA TẤT TOÁN NHÀ CUNG CẤP'; ws.getRow(r).getCell(1).font = { bold: true, size: 12 }; r++;
+    head(ws, ['Booking ID', 'Nhà cung cấp', 'Khách sạn', 'Nhận phòng', 'Giá mua', 'Đã cọc', 'Còn nợ NCC'], r); r++;
+    const s = r, owe2 = list.filter(b => nccOwe(b) > 0);
+    owe2.forEach(b => { [b.id, b.supplier || '', b.hotel || '', fmtDate(b.checkIn), num(b.cost), normSup(b.supplierPaid) === 'Đã cọc' ? num(b.supplierDeposit) : 0, nccOwe(b)].forEach((v, j) => { ws.getRow(r).getCell(j + 1).value = v; }); r++; });
+    if (!owe2.length){ ws.getRow(r).getCell(1).value = 'Đã tất toán hết ✓'; r++; }
+    totalRow(ws, r, { 1: 'TỔNG', 7: T.owe }); fmtCols(ws, [5, 6, 7], s, r); lines(ws, s, r, 7);
+    widths(ws, [12, 22, 24, 12, 14, 14, 14]);
+  }
+  return wb.xlsx.writeBuffer();
+}
+
+/* đổi Sáng/Tối khi đang xem báo cáo → vẽ lại biểu đồ đúng màu */
+(function(){ const tt = window.toggleTheme; window.toggleTheme = function(){ tt(); if (el('viewReport').classList.contains('on')) renderReport(); }; })();
 </script>
 </body>
 </html>
