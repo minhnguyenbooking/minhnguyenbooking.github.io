@@ -274,13 +274,15 @@
   button.danger:hover{background:var(--bad-bg)}
 
   /* ===== Danh sách: 5 ô thống kê ===== */
-  .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
-  @media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:last-child{grid-column:1/-1}}
-  .stat:nth-child(5n+1){background:var(--c-lime)}
-  .stat:nth-child(5n+2){background:var(--c-cyan)}
-  .stat:nth-child(5n+3){background:var(--c-yellow)}
-  .stat:nth-child(5n+4){background:var(--c-orange)}
-  .stat:nth-child(5n+5){background:var(--c-purple)}
+  .stats{grid-template-columns:minmax(0,.55fr) repeat(5,minmax(0,1fr))}
+  @media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .ncc-sub{font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap}
+  .stat:nth-child(1){background:var(--c-lime)}
+  .stat:nth-child(2){background:var(--c-cyan)}
+  .stat:nth-child(3){background:var(--c-yellow)}
+  .stat:nth-child(4){background:var(--c-orange)}
+  .stat:nth-child(5){background:var(--c-pink)}
+  .stat:nth-child(6){background:var(--c-purple)}
   .stat .s{font-size:12px;color:#14140F;opacity:.7;margin-top:4px}
 
 
@@ -619,6 +621,7 @@ document.addEventListener("DOMContentLoaded",paintThemeBtn);
         <label>Lãi (tự tính)</label><input id="profit" readonly>
         <label>Đã trả nhà cung cấp?</label>
         <select id="supplierPaid"><option>Chưa cọc</option><option>Đã cọc</option><option>Đã thanh toán</option></select>
+        <div id="sdWrap" hidden><label>Đã cọc NCC bao nhiêu?</label><input id="supplierDeposit" class="money" inputmode="numeric" value="0"><div class="hint" id="sdHint"></div></div>
         <label>Ghi chú nội bộ</label><textarea id="internalNote" placeholder="VD: mã xác nhận của khách sạn, tên sale khách sạn..."></textarea>
       </fieldset>
 
@@ -831,8 +834,8 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-20 · web 17';
-const NEED_SERVER = 11;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
+const PAGE_VERSION = '2026-12-20 · web 18';
+const NEED_SERVER = 12;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
 const IS_DEMO = /[?&]demo=1/.test(location.search);
@@ -966,8 +969,8 @@ function toast(msg, ms=2500){ const t=el('toast'); t.textContent=msg; t.style.di
 
 /* ================= DỮ LIỆU ================= */
 let SETTINGS = {}, LOGO = '', BOOKINGS = [];
-const FORM_FIELDS = ['id','bookedAt','status','custName','custPhone','hotel','address','checkIn','checkOut','nights','rooms','roomType','adults','children','childAges','unitPrice','extraBed','extraBedNote','childFee','childFeeNote','otherSvc','otherSvcNote','total','paid','due','supplier','costUnit','costExtraBed','costChildFee','costOther','cost','supplierPaid','profit','includes','policy','internalNote','nightPrices','nightCosts','note'];
-const MONEY_FIELDS = ['unitPrice','extraBed','childFee','otherSvc','total','paid','due','costUnit','costExtraBed','costChildFee','costOther','cost','profit'];
+const FORM_FIELDS = ['id','bookedAt','status','custName','custPhone','hotel','address','checkIn','checkOut','nights','rooms','roomType','adults','children','childAges','unitPrice','extraBed','extraBedNote','childFee','childFeeNote','otherSvc','otherSvcNote','total','paid','due','supplier','costUnit','costExtraBed','costChildFee','costOther','cost','supplierPaid','profit','includes','policy','internalNote','nightPrices','nightCosts','note','supplierDeposit'];
+const MONEY_FIELDS = ['unitPrice','extraBed','childFee','otherSvc','total','paid','due','costUnit','costExtraBed','costChildFee','costOther','cost','profit','supplierDeposit'];
 const DEFAULTS = {};
 /* Lưu ý mặc định trên phiếu (lưu ở cột "note" — cột "Ghi chú (trên phiếu)" cũ). Booking để trống thì dùng mẫu này. */
 const NOTE_DEFAULT = '- Áp dụng cho khách Quốc tịch Việt Nam\n- Booking không lấy VAT - có lấy hóa đơn vui lòng báo trước khi thanh toán.';
@@ -1234,6 +1237,9 @@ function render(){
   el('due').value = fmtMoney(due);
   const ps = payState(total, paid); el('payTag').className = 'pay ' + ps[1]; el('payTag').textContent = ps[0];
   el('profit').value = fmtMoney(total - money(el('cost').value));
+  const coc = el('supplierPaid').value === 'Đã cọc';
+  el('sdWrap').hidden = !coc;
+  if (coc) el('sdHint').textContent = 'Còn nợ NCC: ' + fmtMoney(Math.max(0, money(el('cost').value) - money(el('supplierDeposit').value))) + ' đ';
 
   el('vLogo').innerHTML = LOGO ? ('<img src="' + (LOGO) + '" alt="">') : ('<div class="name">' + (esc(SETTINGS.company||'')) + '</div>');
   setText('vBookedAt', fmtDateTime(el('bookedAt').value));
@@ -1537,6 +1543,7 @@ function renderList(){
     ['Doanh thu', fmtMoney(sum(live,'total')), 'Tổng tiền bán cho khách'],
     ['Đã thu', fmtMoney(sum(live,'paid')), 'Tiền khách đã chuyển'],
     ['Còn phải thu', fmtMoney(sum(live,'due')), m ? ('Tất cả các tháng: ' + fmtMoney(allDue)) : 'Khách còn nợ'],
+    ['Chưa tất toán', fmtMoney(live.reduce((t,b) => t + nccOwe(b), 0)), m ? ('Tất cả các tháng: ' + fmtMoney(BOOKINGS.reduce((t,b) => t + nccOwe(b), 0))) : 'Còn nợ nhà cung cấp'],
     ['Lãi', fmtMoney(sum(live,'profit')), 'Doanh thu trừ giá vốn'],
   ].map(([k,v,sub]) => ('<div class="stat"><div class="k">' + (k) + '</div><div class="v">' + (v) + '</div>' + (sub ? ('<div class="s">' + (sub) + '</div>') : '') + '</div>')).join('');
 
@@ -1565,6 +1572,7 @@ function renderList(){
         '</div>' +
         '<div class="mcol ncc-col"><span class="k">Nhà cung cấp</span>' +
           '<div class="ncc">' + supPicker(b) + '</div>' +
+          (nccOwe(b) && normSup(b.supplierPaid) === 'Đã cọc' ? '<div class="ncc-sub">Cọc ' + fmtMoney(b.supplierDeposit) + ' · nợ ' + fmtMoney(nccOwe(b)) + '</div>' : '') +
         '</div>' +
         '<div class="mcol ncc-col"><span class="k">Trạng thái booking</span>' +
           '<div class="ncc">' + statusPicker(b) + '</div>' +
@@ -1576,6 +1584,9 @@ const STATUSES = ['Chưa gửi booking KS','Đã gửi booking KS','Đã gửi c
 /* Tình trạng trả tiền cho nhà cung cấp (NCC) */
 const SUP_STATES = ['Chưa cọc','Đã cọc','Đã thanh toán'];
 const normSup = s => ({'':'Chưa cọc','Chưa trả':'Chưa cọc','Đã trả đủ':'Đã thanh toán'}[String(s ?? '').trim()] ?? s);
+/* Tiền còn nợ nhà cung cấp: Chưa cọc = cả giá vốn; Đã cọc = giá vốn − tiền cọc; Đã thanh toán = 0 */
+const nccOwe = b => { if (b.status === 'Đã hủy') return 0; const st = normSup(b.supplierPaid), c = Number(b.cost) || 0;
+  return st === 'Đã thanh toán' ? 0 : st === 'Đã cọc' ? Math.max(0, c - (Number(b.supplierDeposit) || 0)) : c; };
 const supClass = s => ({'Chưa cọc':'n-chua','Đã cọc':'n-coc','Đã thanh toán':'n-du'}[s] || 'n-chua');
 /* Trạng thái cũ (trước khi gọn lại) đổi sang trạng thái mới */
 const OLD_STATUSES = ['', 'Mới', 'Đã đặt KS', 'Đã cọc', 'Đã thanh toán đủ', 'Hoàn thành'];
@@ -1597,6 +1608,11 @@ async function changeSup(sel){
   const id = sel.dataset.id, b = BOOKINGS.find(x => x.id === id);
   if (!b) return;
   const to = sel.value, nb = Object.assign({}, b, { supplierPaid: to });
+  if (to === 'Đã cọc'){
+    const ans = prompt(id + ' · Đã cọc nhà cung cấp bao nhiêu? (giá vốn ' + fmtMoney(b.cost) + ')', fmtMoney(b.supplierDeposit || 0));
+    if (ans === null){ sel.value = normSup(b.supplierPaid); return; }
+    nb.supplierDeposit = money(ans);
+  }
   sel.disabled = true;
   try {
     const saved = await call('apiSaveBooking', nb);
@@ -1689,6 +1705,8 @@ function openReport(id){
     (n(b.costChildFee) ? rpLine('Vốn phụ thu bé', fmtMoney(b.costChildFee)) : '') +
     (n(b.costOther) ? rpLine('Vốn dịch vụ khác', fmtMoney(b.costOther)) : '') +
     rpLine('Tổng giá vốn (trả nhà cung cấp)', fmtMoney(cost), '', 'Tình trạng: ' + esc(b.supplierPaid || '—')) +
+    (normSup(b.supplierPaid) === 'Đã cọc' ? rpLine('Đã cọc NCC', fmtMoney(b.supplierDeposit)) : '') +
+    (nccOwe(b) ? rpLine('Còn nợ NCC', fmtMoney(nccOwe(b)), 'rp-red') : '') +
     rpLine('Lãi', fmtMoney(profit) + ' đ', 'big') +
     rpLine('Tỷ suất lãi', margin + '%', profit < 0 ? 'rp-red' : '', 'Lãi ÷ Doanh thu') + '</div>';
 
