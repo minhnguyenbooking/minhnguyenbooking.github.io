@@ -831,7 +831,7 @@ function loadHtml2canvas(){
 /* ================= KẾT NỐI MÁY CHỦ (cổng Apps Script) ================= */
 /* Trang này nằm trên GitHub Pages. Dữ liệu vẫn ở Google Sheets, đi qua "cổng" Apps Script có mật khẩu.
    Mật khẩu KHÔNG nằm trong mã: người dùng gõ lúc mở trang, trình duyệt nhớ lại (localStorage). */
-const PAGE_VERSION = '2026-12-14 · web 16';
+const PAGE_VERSION = '2026-12-20 · web 17';
 const NEED_SERVER = 11;  // cần Code.gs từ bản 10 (cột người lớn/trẻ em, phụ thu bé, giá vốn chi tiết, trạng thái 2 bước)
 const GATE_URL = 'https://script.google.com/macros/s/AKfycbyrCWjdK3OHlwp8LcYafRaNnqksNqlbQ8qnwbxuHpj2Mj7DnMhX1G_0fyB5UiUhclog/exec';
 const PW_KEY = 'mn-booking-pw';
@@ -1386,19 +1386,20 @@ el('btnPng').onclick = async () => {
 /* Đoạn chữ gửi khách sạn / khách qua Zalo. Số 1 chữ số thêm 0 phía trước (01 đêm, 04 người lớn). */
 /* b: booking đã lưu (khung chi tiết); bỏ trống = lấy từ biểu mẫu đang mở. */
 function bookingText(b){
-  if (!b){ b = { hotel: el('hotel').value, custName: el('custName').value, checkIn: el('checkIn').value, checkOut: el('checkOut').value,
+  if (!b){ b = { hotel: el('hotel').value, custName: el('custName').value, custPhone: el('custPhone').value, checkIn: el('checkIn').value, checkOut: el('checkOut').value,
     nights: nights(), rooms: el('rooms').value, roomType: el('roomType').value, adults: el('adults').value, children: el('children').value, childAges: el('childAges').value }; }
   const p2 = v => String(Number(v) || 0).padStart(2, '0');
   const ad = Number(b.adults) || 0, ch = Number(b.children) || 0, ages = String(b.childAges || '').trim();
   const guests = [ad ? p2(ad) + ' người lớn' : '', ch ? p2(ch) + ' trẻ em' + (ages ? ' (' + ages + ' tuổi)' : '') : ''].filter(Boolean).join(', ') || '—';
-  const n = Number(b.nights) || 0, rooms = Number(b.rooms) || 1;
+  const n = Number(b.nights) || 0;
   return 'Tên khách sạn: ' + (String(b.hotel || '').trim() || '—') + '\n\n' +
-    'Tên khách nhận phòng: ' + (String(b.custName || '').trim() || '—') + '\n\n' +
+    'Tên khách nhận phòng: ' + (String(b.custName || '').trim() || '—') + '\n' +
+    'Số điện thoại: ' + (String(b.custPhone || '').trim() || '—') + '\n\n' +
     'Chi tiết đặt phòng như sau:\n' +
     'Nhận phòng: ' + (fmtDate(b.checkIn) || '—') + '\n' +
     'Trả phòng: ' + (fmtDate(b.checkOut) || '—') + ' (' + p2(n) + ' đêm)\n' +
     'Số lượng khách: ' + guests + '\n\n' +
-    'Loại phòng: ' + p2(rooms) + ' ' + (String(b.roomType || '').trim() || 'phòng');
+    'Loại phòng: ' + (String(b.roomType || '').trim() || '—');
 }
 async function copyText(s){
   try { await navigator.clipboard.writeText(s); return true; }
